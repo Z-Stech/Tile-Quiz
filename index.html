@@ -1,0 +1,1764 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#170b2e">
+<title>TILE QUIZ — Free Offline Trivia Game | 25 Categories, Daily Rewards & Challenges</title>
+<meta name="description" content="Play TILE QUIZ, a free offline trivia game with 25 categories, timed 5-question levels, a category slot selector, coins, XP, daily rewards, badges, survival mode and progress saved on your device.">
+<meta name="keywords" content="Tile Quiz, offline quiz game, trivia game, general knowledge quiz, Pakistan quiz, Islamic knowledge quiz, science quiz, category quiz, brain game, mobile quiz, free quiz game">
+<meta name="author" content="TILE QUIZ">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://z-stech.github.io/Tile-Quiz/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TILE QUIZ">
+<meta property="og:title" content="TILE QUIZ — Free Offline Trivia Adventure">
+<meta property="og:description" content="Spin for a category, answer five timed questions, earn coins and XP, unlock levels and build your quiz streak. Play offline.">
+<meta property="og:url" content="https://z-stech.github.io/Tile-Quiz/">
+<meta property="og:image" content="https://z-stech.github.io/Tile-Quiz/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TILE QUIZ — Free Offline Trivia Game">
+<meta name="twitter:description" content="25 quiz categories, timed levels, daily rewards and offline progress.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"TILE QUIZ","url":"https://z-stech.github.io/Tile-Quiz/","applicationCategory":"GameApplication","operatingSystem":"Android, iOS, Windows, macOS, Linux","browserRequirements":"Requires a modern browser with JavaScript enabled","description":"A free offline-first trivia game with 25 categories, timed questions, level progression, daily rewards, achievements and local progress saving.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true}
+</script>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#13072b;--bg2:#210f47;--panel:#28144f;--panel2:#361c69;--panel3:#4a268c;
+  --line:#7e4dd2;--purple:#bd91ff;--purple2:#8c55d6;--gold:#ffd878;--gold2:#c99b38;
+  --mint:#58e88c;--red:#ff6b8b;--cyan:#4be3ff;--pink:#ff52d9;
+  --text:#ffffff;--muted:#d4c2ed;--shadow:0 14px 36px #060214aa;--safe:env(safe-area-inset-bottom,0px)
+}
+body.theme-royal{
+  --bg:#1b0926;--bg2:#2f0f40;--panel:#3a134f;--panel2:#4f1a6b;--line:#d4a24c;
+}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--bg);scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--text);
+  font:15px/1.45 "Trebuchet MS",Inter,ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:radial-gradient(ellipse at 50% 0%,#4f2494 0%,#261152 45%,#120629 100%);
+  padding-bottom:calc(84px + var(--safe));
+  position:relative;overflow-x:hidden;
+}
+.bg-scenery{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-stars{
+  position:absolute;inset:0;
+  background-image:
+    radial-gradient(2px 2px at 15% 12%,#fff 80%,transparent),
+    radial-gradient(2.5px 2.5px at 82% 18%,#ffe89e 80%,transparent),
+    radial-gradient(1.5px 1.5px at 45% 8%,#fff 80%,transparent),
+    radial-gradient(2px 2px at 28% 35%,#b5ecff 80%,transparent),
+    radial-gradient(2px 2px at 72% 42%,#fff 80%,transparent),
+    radial-gradient(1.5px 1.5px at 90% 55%,#ffd878 80%,transparent),
+    radial-gradient(2px 2px at 10% 65%,#fff 80%,transparent);
+  opacity:.75;
+}
+.bg-castle{position:absolute;bottom:64px;left:50%;transform:translateX(-50%);width:100%;max-width:780px;height:360px;opacity:.55}
+
+button,input,select{font:inherit}
+button{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.65;cursor:not-allowed}
+.app{position:relative;z-index:1;width:min(100%,540px);margin:auto;padding:10px 12px 26px}
+
+/* Top Currency & Music Bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.currency-pill{
+  display:flex;align-items:center;gap:8px;
+  background:linear-gradient(180deg,#2a1654,#190b36);
+  border:2px solid #6b44b8;border-radius:999px;
+  padding:4px 6px 4px 10px;
+  box-shadow:0 4px 12px #07021488,inset 0 2px 4px #ffffff22;
+  font-weight:900;font-size:15px;min-width:108px;justify-content:space-between;
+}
+.currency-pill .val{display:flex;align-items:center;gap:6px}
+.plus-btn{
+  width:24px;height:24px;border-radius:7px;border:1.5px solid #b5ffcf;
+  background:linear-gradient(180deg,#5df278,#209e39);
+  color:#fff;font-weight:1000;font-size:16px;line-height:1;
+  display:grid;place-items:center;box-shadow:0 2px 5px #00000066;padding:0;
+}
+.gear-btn{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #9f75eb;
+  background:linear-gradient(180deg,#6234b5,#381973);
+  display:grid;place-items:center;font-size:18px;
+  box-shadow:0 4px 10px #07021488;padding:0;
+}
+
+/* Player Banner Card */
+.player-banner{
+  display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;
+  background:linear-gradient(180deg,#391b73ee,#210e47f5);
+  border:2px solid #8a56e8;border-radius:20px;
+  padding:9px 12px;margin-bottom:10px;
+  box-shadow:0 8px 22px #07021499,inset 0 1px 0 #ffffff33;
+}
+.player-left{display:flex;align-items:center;gap:10px;min-width:0}
+.avatar-ring{
+  width:56px;height:56px;border-radius:50%;flex-shrink:0;
+  background:radial-gradient(circle at 30% 30%,#6ad4ff,#3152b8);
+  border:3px solid #ffd559;box-shadow:0 0 12px #ffcf4d88;
+  display:grid;place-items:center;overflow:hidden;position:relative;
+}
+.avatar-ring.frame-bronze{border-color:#e08a4f;box-shadow:0 0 12px #e08a4f88}
+.avatar-ring.frame-violet{border-color:#d57aff;box-shadow:0 0 14px #d57affaa}
+.avatar-ring.frame-royal{border-color:#ffe785;box-shadow:0 0 16px #ffd24d}
+.player-info{min-width:0;flex:1}
+.player-name-row{display:flex;align-items:center;gap:6px}
+.player-name-txt{font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 4px #000}
+.edit-mini{
+  width:22px;height:22px;border-radius:50%;border:1px solid #b58cff;
+  background:#5c2db5;font-size:11px;display:grid;place-items:center;padding:0;flex-shrink:0;
+}
+.level-pill-row{display:flex;align-items:center;gap:6px;margin-top:3px}
+.lvl-badge{
+  background:linear-gradient(180deg,#6735bd,#431e85);
+  border:1.5px solid #b388ff;border-radius:999px;
+  padding:1px 9px;font-size:12px;font-weight:900;color:#fff;
+}
+.xp-mini-wrap{
+  position:relative;height:14px;background:#14082b;
+  border:1.5px solid #6e45b8;border-radius:999px;overflow:hidden;margin-top:4px;
+}
+.xp-mini-fill{height:100%;width:0%;background:linear-gradient(90deg,#9b5cff,#ffcf54);transition:width .3s}
+.xp-mini-txt{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-size:10px;font-weight:900;text-shadow:0 1px 2px #000;
+}
+.streak-box{
+  display:flex;align-items:center;gap:6px;
+  padding-left:10px;border-left:1.5px solid #6239ad;
+}
+.streak-fire{font-size:26px;filter:drop-shadow(0 0 6px #ff8c24)}
+.streak-meta{line-height:1.15;text-align:left}
+.streak-meta small{display:block;color:#ffd56b;font-weight:800;font-size:11px}
+.streak-meta b{font-size:13px;font-weight:900}
+
+/* Home Stage Layout */
+.home-stage{
+  display:grid;grid-template-columns:74px 1fr 74px;gap:6px;align-items:center;
+  margin:4px 0 12px;
+}
+.side-col{display:flex;flex-direction:column;gap:10px}
+.side-tile{
+  background:linear-gradient(180deg,#6b33c9,#3a177a);
+  border:2px solid #b482ff;border-radius:16px;
+  padding:7px 3px;min-height:72px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  box-shadow:0 6px 14px #08021799,inset 0 2px 3px #ffffff44;
+  font-size:10.5px;font-weight:900;text-align:center;line-height:1.1;
+  transition:transform .12s;
+}
+.side-tile:active{transform:scale(.95)}
+.side-tile .ico{font-size:24px;filter:drop-shadow(0 2px 3px #00000088)}
+.side-tile.highlight-daily{border-color:#ffd86b;box-shadow:0 0 14px #ffd86b66}
+
+.center-stage{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 0}
+.game-emblem{position:relative;margin-bottom:8px;user-select:none}
+.emblem-crown{font-size:28px;display:block;margin-bottom:-8px;filter:drop-shadow(0 3px 6px #000)}
+.emblem-tile{
+  font-size:38px;font-weight:1000;letter-spacing:2px;line-height:.95;
+  background:linear-gradient(180deg,#fff3a8 15%,#ffbe2e 65%,#e08500 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 4px 0 #42187a) drop-shadow(0 6px 12px #000000aa);
+}
+.emblem-quiz{
+  font-size:40px;font-weight:1000;letter-spacing:1.5px;line-height:.95;
+  background:linear-gradient(180deg,#ffffff 25%,#d8c4ff 85%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 4px 0 #3a146e) drop-shadow(0 6px 12px #000000aa);
+}
+.emblem-ribbon{
+  margin-top:4px;display:inline-block;
+  background:linear-gradient(90deg,#6e26c4,#9c42f5,#6e26c4);
+  border:1.5px solid #ffd56b;border-radius:999px;
+  padding:2px 11px;font-size:10.5px;font-weight:900;color:#ffe694;
+  box-shadow:0 4px 10px #00000088;
+}
+
+.level-ribbon{
+  position:relative;width:100%;max-width:230px;
+  background:linear-gradient(180deg,#8b3be3,#531b99);
+  border:2px solid #c99eff;border-radius:14px;
+  padding:7px 10px;margin:6px 0 12px;
+  box-shadow:0 6px 16px #07021499,inset 0 2px 3px #ffffff44;
+}
+.level-ribbon h2{margin:0;font-size:18px;font-weight:1000;text-shadow:0 2px 4px #000}
+.level-ribbon p{margin:2px 0 0;font-size:10.5px;color:#efe3ff;line-height:1.2}
+
+/* Winged Golden PLAY Button */
+.play-wrap{position:relative;width:100%;max-width:240px;display:flex;align-items:center;justify-content:center}
+.wing{position:absolute;width:34px;height:46px;pointer-events:none;z-index:0}
+.wing.left{left:-16px}
+.wing.right{right:-16px;transform:scaleX(-1)}
+.btn-play-hero{
+  position:relative;z-index:1;width:100%;
+  background:linear-gradient(180deg,#ffe869 0%,#ffb71b 55%,#e08300 100%);
+  border:3px solid #fff5b8;border-radius:20px;
+  padding:13px 16px;
+  box-shadow:0 7px 0 #8f4700,0 12px 24px #000000aa,inset 0 3px 6px #ffffffaa;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform .1s,box-shadow .1s;
+}
+.btn-play-hero:active{transform:translateY(4px);box-shadow:0 3px 0 #8f4700,0 6px 12px #000000aa}
+.play-tri{
+  width:28px;height:28px;border-radius:8px;
+  background:linear-gradient(180deg,#8f44f5,#571db3);
+  border:2px solid #e0c2ff;display:grid;place-items:center;
+  color:#fff;font-size:13px;box-shadow:0 2px 4px #00000066;
+}
+.play-label{
+  font-size:27px;font-weight:1000;letter-spacing:1.5px;
+  color:#6c24d4;
+  text-shadow:0 2px 0 #fff6c2,0 -1px 0 #3a0f7a;
+}
+
+/* Panels & General UI */
+.panel,.hero{
+  background:linear-gradient(145deg,#351b69ee,#200f45f5);
+  border:1.5px solid var(--line);border-radius:20px;
+  padding:14px;margin:0 0 12px;box-shadow:var(--shadow);
+}
+.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.6px;color:#e2caff;font-weight:900}
+.muted{color:var(--muted);font-size:12.5px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 9px;font-weight:950;font-size:15px}
+.chip{background:#2d1759;border:1.5px solid #7d52c9;border-radius:12px;padding:6px 10px;font-weight:850;font-size:12px;white-space:nowrap}
+.btn{
+  border:1.5px solid #9664e8;
+  background:linear-gradient(180deg,#6433b8,#3e1b7a);
+  border-radius:14px;padding:11px 12px;font-weight:900;
+  box-shadow:0 4px 12px #07021466,inset 0 1px 1px #ffffff33;
+}
+.btn.primary{background:linear-gradient(180deg,#a65ef5,#6d2ec4);border-color:#dfbfff;color:#fff}
+.btn.gold{
+  background:linear-gradient(180deg,#ffe46e,#eba017);
+  color:#381800;border-color:#fff5bd;
+  box-shadow:0 4px 0 #8a4c00,0 8px 16px #07021488;
+}
+.btn.ghost{background:#26134d;border-color:#6840b0}
+.btn.danger{background:linear-gradient(180deg,#8c2947,#59162b);border-color:#db6586}
+.btn.full{width:100%}
+.btn.small{padding:7px 10px;font-size:12px;border-radius:11px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.btnrow>*{flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.statbox{background:#1b0c3b;border:1.5px solid #6b43b5;border-radius:14px;padding:10px}
+.statbox strong{display:block;font-size:18px;color:var(--gold)}
+
+.modes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
+.mode-pill{
+  background:linear-gradient(180deg,#48228a,#2b1259);
+  border:1.5px solid #8657db;border-radius:14px;
+  padding:9px 6px;text-align:center;font-size:11.5px;font-weight:850;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+}
+.mode-pill span{font-size:19px}
+
+/* Bottom Nav */
+.bottomnav{
+  position:fixed;z-index:20;bottom:0;left:0;right:0;
+  padding:7px 8px calc(7px + var(--safe));
+  background:linear-gradient(180deg,#281254f2,#160833fa);
+  backdrop-filter:blur(16px);border-top:2px solid #7546c7;
+  display:grid;grid-template-columns:repeat(5,1fr);gap:5px;
+}
+.navbtn{
+  border:1.5px solid transparent;background:transparent;color:#cbb8eb;
+  border-radius:14px;padding:5px 2px;font-size:10.5px;font-weight:900;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+.navbtn span{font-size:20px}
+.navbtn.active{
+  background:linear-gradient(180deg,#622eb8,#3c187a);
+  border-color:#ffd45e;color:#ffe68f;
+  box-shadow:0 0 12px #ffd45e55;
+}
+
+/* Neon 3-Reel Slot Machine */
+.choose-banner{
+  text-align:center;margin:4px auto 12px;
+  background:linear-gradient(180deg,#6e24bd,#3c1073);
+  border:2px solid #ffb938;border-radius:16px;
+  padding:8px 14px;max-width:340px;
+  box-shadow:0 6px 18px #00000088,0 0 14px #ffb93844;
+}
+.choose-banner h2{
+  margin:0;font-size:20px;font-weight:1000;color:#fff;
+  text-shadow:0 2px 4px #000;
+}
+.reel-machine{
+  border:2.5px solid #8a56e8;border-radius:24px;padding:14px 10px;
+  background:radial-gradient(circle at 50% 50%,#431c87 0%,#1d0b42 80%);
+  box-shadow:0 16px 36px #050112cc,inset 0 0 24px #783be055;
+  position:relative;overflow:hidden;
+}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative;z-index:1}
+.reel{
+  height:178px;border-radius:18px;
+  background:linear-gradient(180deg,#e9e2ff 0%,#ffffff 25%,#ffffff 75%,#d8ccff 100%);
+  color:#25104d;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  text-align:center;padding:12px 5px;
+  font-size:12.5px;font-weight:1000;line-height:1.15;
+  cursor:pointer;transition:transform .15s;
+}
+.reel:active{transform:scale(.96)}
+#reel0{border:3.5px solid #ff47d1;box-shadow:0 0 16px #ff47d1aa,inset 0 0 10px #ff47d144}
+#reel1{border:3.5px solid #3ce8ff;box-shadow:0 0 16px #3ce8ffaa,inset 0 0 10px #3ce8ff44}
+#reel2{border:3.5px solid #ffd23f;box-shadow:0 0 16px #ffd23faa,inset 0 0 10px #ffd23f44}
+.reel-top-ico{font-size:32px;filter:drop-shadow(0 2px 3px #00000033)}
+.reel-bot-ico{font-size:26px;opacity:.9}
+.reel-txt{font-weight:1000;color:#271152;padding:0 2px}
+.reel.spinning{animation:reelPulse .11s infinite alternate}
+@keyframes reelPulse{from{transform:translateY(-3px) scale(.99)}to{transform:translateY(3px) scale(1.01)}}
+.spin-status-pill{
+  margin:12px auto 10px;text-align:center;
+  background:#190a38;border:1.5px solid #8a56e8;border-radius:999px;
+  padding:5px 14px;font-size:12px;font-weight:850;color:#ffe28a;
+  max-width:300px;
+}
+.btn-spin-again{
+  width:100%;max-width:290px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(180deg,#9c4ef5,#5b1eb3);
+  border:2px solid #e2c4ff;border-radius:16px;padding:12px 16px;
+  font-size:17px;font-weight:1000;color:#fff;
+  box-shadow:0 5px 0 #330d6e,0 10px 20px #00000088;
+}
+.btn-spin-again:active{transform:translateY(3px);box-shadow:0 2px 0 #330d6e}
+.category-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.category{
+  padding:11px;border:1.5px solid #8657db;border-radius:14px;
+  background:linear-gradient(180deg,#3d1d78,#26104f);text-align:left;font-weight:850;
+}
+
+/* Quiz Gameplay — Neutral options before selection, clear right/wrong reveal after */
+.quiz-timer-row{
+  display:flex;align-items:center;gap:10px;
+  background:#1c0c3d;border:1.5px solid #7347c4;border-radius:999px;
+  padding:6px 12px;margin-bottom:10px;
+}
+.timer-clock{font-size:18px;font-weight:900;color:#ffd86b;white-space:nowrap}
+.timer{flex:1;height:12px;background:#100624;border:1.5px solid #59339e;border-radius:20px;overflow:hidden}
+.timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff9d2e,#ffe259);transition:width .2s linear}
+.quiz-qnum{font-weight:1000;font-size:14px;color:#fff;white-space:nowrap}
+
+.qcard{
+  background:linear-gradient(180deg,#331866,#1f0d42);
+  border:2px solid #9664e8;border-radius:20px;padding:16px;
+  box-shadow:0 10px 26px #060214aa,inset 0 0 18px #7b42db33;
+}
+.question{
+  font-size:20px;font-weight:950;line-height:1.35;margin:10px 0 14px;
+  text-align:center;min-height:66px;display:flex;align-items:center;justify-content:center;
+}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.answer{
+  min-height:58px;text-align:center;border-radius:16px;padding:11px 10px;
+  font-weight:950;font-size:15.5px;color:#fff;
+  background:linear-gradient(180deg,#3b1d78,#24104d);
+  border:2px solid #8a56e8;
+  box-shadow:0 4px 0 #150733;
+  text-shadow:0 2px 3px #00000099;
+  transition:transform .1s,background .2s,border-color .2s,opacity .2s;
+}
+.answer:active{transform:scale(.97)}
+
+.answer.correct{
+  background:linear-gradient(180deg,#38f27c,#129c45)!important;
+  border-color:#ffffff!important;
+  box-shadow:0 0 18px #38f27caa,0 4px 0 #0b5e29!important;
+  opacity:1!important;
+}
+.answer.wrong{
+  background:linear-gradient(180deg,#ff4d6d,#a81834)!important;
+  border-color:#ffb3c1!important;
+  box-shadow:0 4px 0 #660c1d!important;
+  opacity:1!important;
+}
+.answer.dimmed{
+  opacity:.42;
+}
+
+.feedback{min-height:22px;margin:10px 0 6px;color:var(--gold);font-weight:900;font-size:13.5px;text-align:center}
+.progress-dots{display:flex;gap:6px;margin:6px 0}
+.dot{height:7px;flex:1;border-radius:20px;background:#160930;border:1px solid #59359c}
+.dot.done{background:var(--mint);border-color:#b8ffd2}
+.dot.miss{background:var(--red);border-color:#ffb3c1}
+
+.powerup-dock{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+.power-btn{
+  background:linear-gradient(180deg,#52269e,#2d125e);
+  border:2px solid #9c6ef0;border-radius:15px;
+  padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  font-size:11.5px;font-weight:900;box-shadow:0 4px 0 #1b093b;
+}
+.power-btn .p-ico{font-size:20px}
+.power-btn .p-cost{color:#ffe07d;font-size:11px}
+
+/* Other Screens & Modals */
+.screen{display:none;animation:fade .2s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+.item{border:1.5px solid #7549c2;background:#26134d;border-radius:14px;padding:11px}
+.item h3{font-size:14px;margin:0 0 4px}
+.item p{font-size:12px;color:var(--muted);margin:0 0 8px}
+.badge-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.badge-card{background:#27134f;border:1.5px solid #784cc4;border-radius:14px;padding:12px;text-align:center}
+.badge-card .emoji{font-size:28px}
+.badge-card.locked{opacity:.45;filter:grayscale(.7)}
+.field{width:100%;border:1.5px solid #8657db;background:#160a30;color:#fff;border-radius:12px;padding:10px;margin:5px 0 10px}
+.toggle{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #593699}
+.toggle input{width:20px;height:20px;accent-color:#a66bff}
+.range{width:100%;accent-color:#c292ff}
+.hidden{display:none!important}
+.note{border:1.5px solid #8657db;background:#1a0d36;border-radius:13px;padding:11px;color:#e0cff7;font-size:12.5px}
+.premium-card{border:2px solid #ffd56b;background:linear-gradient(145deg,#593b28,#2b1547);border-radius:18px;padding:15px}
+.toast{
+  position:fixed;z-index:60;bottom:92px;left:50%;transform:translate(-50%,12px);opacity:0;pointer-events:none;
+  background:#fff0c2;color:#27104d;padding:10px 16px;border-radius:14px;font-weight:950;
+  box-shadow:0 10px 25px #000;transition:.2s;max-width:90%;text-align:center;border:2px solid #ffb938;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modalback{position:fixed;inset:0;z-index:50;background:#070212d4;display:none;align-items:center;justify-content:center;padding:16px}
+.modalback.show{display:flex}
+.modal{
+  width:min(100%,450px);max-height:85vh;overflow:auto;
+  background:linear-gradient(180deg,#432082,#200e45);
+  border:2px solid #b588ff;border-radius:22px;padding:18px;box-shadow:0 20px 60px #000;
+}
+.modal h2{margin:0 0 8px}
+.modal p{color:var(--muted)}
+.footer{text-align:center;color:#a792cc;font-size:10.5px;padding:12px}
+.lowfx *{animation:none!important;transition:none!important}
+@media(max-width:360px){
+  .home-stage{grid-template-columns:64px 1fr 64px;gap:4px}
+  .emblem-tile{font-size:31px}.emblem-quiz{font-size:33px}
+  .play-label{font-size:22px}
+  .answers{grid-template-columns:1fr}
+  .reel{height:155px;font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-scenery" aria-hidden="true">
+  <div class="bg-stars"></div>
+  <svg class="bg-castle" viewBox="0 0 800 360" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#391b75"/><stop offset="100%" stop-color="#190a38"/></linearGradient>
+      <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#271254"/><stop offset="100%" stop-color="#110629"/></linearGradient>
+    </defs>
+    <g fill="#4b2694" opacity="0.65">
+      <rect x="560" y="95" width="26" height="110"/>
+      <polygon points="556,95 573,58 590,95"/>
+      <rect x="592" y="75" width="34" height="130"/>
+      <polygon points="588,75 609,32 630,75"/>
+      <rect x="632" y="105" width="24" height="100"/>
+      <polygon points="628,105 644,72 660,105"/>
+      <rect x="550" y="135" width="115" height="75"/>
+    </g>
+    <path d="M0,220 Q200,150 420,215 T800,190 L800,360 L0,360 Z" fill="url(#hill1)"/>
+    <path d="M0,260 Q280,210 540,255 T800,235 L800,360 L0,360 Z" fill="url(#hill2)"/>
+    <g fill="#160a33">
+      <polygon points="35,280 55,215 75,280"/><polygon points="28,310 55,235 82,310"/>
+      <polygon points="85,295 102,240 119,295"/>
+      <polygon points="710,285 730,215 750,285"/><polygon points="702,315 730,240 758,315"/>
+      <polygon points="755,300 772,245 789,300"/>
+    </g>
+  </svg>
+</div>
+
+<main class="app">
+<header class="topbar">
+  <div class="currency-pill" onclick="nav('shop')" style="cursor:pointer" title="Open Coin Shop">
+    <span class="val">🪙 <b id="topCoins">100</b></span>
+    <button class="plus-btn" aria-label="Coin Shop">+</button>
+  </div>
+  <div class="currency-pill" onclick="openTreasureVault()" style="cursor:pointer" title="Treasure & Gems">
+    <span class="val">💎 <b id="topGems">0</b></span>
+    <button class="plus-btn" aria-label="Gems & Chests">+</button>
+  </div>
+  <div style="display:flex;gap:6px;align-items:center">
+    <button class="gear-btn" id="quickMusicBtn" onclick="toggleQuickMusic()" aria-label="Toggle Music" title="Toggle Dynamic Music">🎵</button>
+    <button class="gear-btn" onclick="nav('settings')" aria-label="Settings">⚙️</button>
+  </div>
+</header>
+
+<!-- SCREEN 1: HOME -->
+<section id="screen-home" class="screen active">
+  <div class="player-banner">
+    <div class="player-left" onclick="nav('profile')" style="cursor:pointer">
+      <div class="avatar-ring" id="homeAvatarRing">
+        <svg viewBox="0 0 64 64" width="52" height="52">
+          <circle cx="32" cy="36" r="18" fill="#ffcca3"/>
+          <path d="M14,32 C14,14 50,14 50,32 C46,22 18,22 14,32 Z" fill="#4a2511"/>
+          <path d="M18,22 Q32,8 46,22 Q38,16 32,20 Q24,15 18,22 Z" fill="#5e3018"/>
+          <circle cx="26" cy="35" r="2.3" fill="#23120b"/>
+          <circle cx="38" cy="35" r="2.3" fill="#23120b"/>
+          <path d="M27,43 Q32,47 37,43" stroke="#9c4838" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <path d="M14,62 Q32,48 50,62 Z" fill="#7034d4"/>
+        </svg>
+      </div>
+      <div class="player-info">
+        <div class="player-name-row">
+          <span class="player-name-txt" id="homePlayerName">Explorer</span>
+          <button class="edit-mini" onclick="event.stopPropagation();nav('profile')" aria-label="Edit Profile">✏️</button>
+        </div>
+        <div class="level-pill-row">
+          <span style="font-size:15px">⭐</span>
+          <span class="lvl-badge">Level <b id="homeLevel">1</b></span>
+        </div>
+        <div class="xp-mini-wrap">
+          <div class="xp-mini-fill" id="homeXpBar"></div>
+          <div class="xp-mini-txt" id="homeXpLabel">0 / 200 XP</div>
+        </div>
+      </div>
+    </div>
+    <div class="streak-box" onclick="nav('streak')" style="cursor:pointer">
+      <div class="streak-fire">🔥</div>
+      <div class="streak-meta">
+        <small>Streak</small>
+        <b><span id="homeStreak">0</span> Days</b>
+      </div>
+    </div>
+  </div>
+
+  <div class="home-stage">
+    <div class="side-col">
+      <button class="side-tile highlight-daily" onclick="openDailyReward()">
+        <span class="ico">🎁</span>Daily Claim
+      </button>
+      <button class="side-tile" onclick="nav('achievements')">
+        <span class="ico">🛡️</span>Badges
+      </button>
+      <button class="side-tile" onclick="nav('profile')">
+        <span class="ico">👤</span>Profile
+      </button>
+    </div>
+
+    <div class="center-stage">
+      <div class="game-emblem">
+        <span class="emblem-crown">👑</span>
+        <div class="emblem-tile">TILE</div>
+        <div class="emblem-quiz">QUIZ</div>
+        <div class="emblem-ribbon">⭐ Offline Quiz Adventure ⭐</div>
+      </div>
+
+      <div class="level-ribbon">
+        <h2>Level <span id="statLevel">1</span></h2>
+        <p id="levelGoalText">Answer all 10 questions to clear this level</p>
+      </div>
+
+      <div class="play-wrap">
+        <svg class="wing left" viewBox="0 0 40 54">
+          <path d="M38,10 Q10,4 4,18 Q18,20 34,22 Z" fill="#e56bff" stroke="#fff" stroke-width="1.5"/>
+          <path d="M38,22 Q8,22 6,34 Q20,34 35,32 Z" fill="#b842f5" stroke="#fff" stroke-width="1.5"/>
+          <path d="M38,33 Q14,38 14,47 Q26,45 36,41 Z" fill="#8624cc" stroke="#fff" stroke-width="1.5"/>
+        </svg>
+        <button class="btn-play-hero" onclick="openSpin()">
+          <span class="play-tri">▶</span>
+          <span class="play-label">PLAY</span>
+        </button>
+        <svg class="wing right" viewBox="0 0 40 54">
+          <path d="M38,10 Q10,4 4,18 Q18,20 34,22 Z" fill="#e56bff" stroke="#fff" stroke-width="1.5"/>
+          <path d="M38,22 Q8,22 6,34 Q20,34 35,32 Z" fill="#b842f5" stroke="#fff" stroke-width="1.5"/>
+          <path d="M38,33 Q14,38 14,47 Q26,45 36,41 Z" fill="#8624cc" stroke="#fff" stroke-width="1.5"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="side-col">
+      <button class="side-tile" onclick="nav('leaderboard')">
+        <span class="ico">🏆</span>Leaderboard
+      </button>
+      <button class="side-tile" onclick="nav('settings')">
+        <span class="ico">⚙️</span>Settings
+      </button>
+      <button class="side-tile" onclick="nav('streak')">
+        <span class="ico">🔥</span>Streak<br><small style="color:#ffd86b"><span id="sideStreak">0</span>d</small>
+      </button>
+    </div>
+  </div>
+
+  <section class="panel" style="padding:12px">
+    <div class="section-title" style="margin-bottom:6px">
+      <span>📜 Daily Quests & Modes</span>
+      <span class="muted">🎯 <b id="homeAccuracy">0%</b> Acc · 🏅 <b id="homeBadges">0</b></span>
+    </div>
+    <div id="dailyQuestsBox" style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px"></div>
+
+    <div class="modes-grid">
+      <button class="mode-pill" onclick="startSurvival()"><span>♾️</span>Survival</button>
+      <button class="mode-pill" onclick="startBlitz()"><span>⚡</span>60s Blitz</button>
+      <button class="mode-pill" onclick="openVersusSetup()"><span>⚔️</span>2P Versus</button>
+      <button class="mode-pill" onclick="questionOfDay()"><span>🌟</span>Daily Q</button>
+      <button class="mode-pill" onclick="nav('map')"><span>🌍</span>World Map</button>
+      <button class="mode-pill" onclick="nav('challenges')"><span>⭐</span>Categories</button>
+      <button class="mode-pill" onclick="openMistakes()"><span>📕</span>Mistakes</button>
+      <button class="mode-pill" onclick="nav('favorites')"><span>❤️</span>Favorites</button>
+      <button class="mode-pill" onclick="openTutorial()"><span>📘</span>Guide</button>
+    </div>
+  </section>
+</section>
+
+<!-- SCREEN 2: CATEGORY SPIN -->
+<section id="screen-spin" class="screen">
+  <div class="choose-banner">
+    <h2>✨ Choose Your Category ✨</h2>
+  </div>
+
+  <div class="reel-machine">
+    <div class="reels">
+      <div class="reel" id="reel0" onclick="chooseCategory(0)">
+        <span class="reel-top-ico">🌍</span>
+        <span class="reel-txt">Ready?</span>
+        <span class="reel-bot-ico">🏰</span>
+      </div>
+      <div class="reel" id="reel1" onclick="chooseCategory(1)">
+        <span class="reel-top-ico">⚽</span>
+        <span class="reel-txt">Ready?</span>
+        <span class="reel-bot-ico">🏏</span>
+      </div>
+      <div class="reel" id="reel2" onclick="chooseCategory(2)">
+        <span class="reel-top-ico">🧪</span>
+        <span class="reel-txt">Ready?</span>
+        <span class="reel-bot-ico">⚛️</span>
+      </div>
+    </div>
+
+    <div class="spin-status-pill" id="spinHint">Free Spin • First Spin is Free!</div>
+    <button class="btn-spin-again" id="spinAgainBtn" onclick="spinAgain()">
+      Spin Again 🪙 20
+    </button>
+  </div>
+
+  <div class="section-title" style="margin-top:12px">
+    <span>Tap a Reel or Choose Below</span>
+    <button class="btn small ghost" onclick="openLockCategoryModal()">🔒 Lock Topic</button>
+  </div>
+  <div id="spinCategories" class="category-grid"></div>
+  <button class="btn ghost full" style="margin-top:10px" onclick="nav('home')">← Return Home</button>
+</section>
+
+<!-- SCREEN 3: QUIZ GAMEPLAY -->
+<section id="screen-quiz" class="screen">
+  <div class="row" style="margin-bottom:8px">
+    <span class="chip" id="quizCategory">Category</span>
+    <span class="chip" id="quizLevel">LEVEL 1</span>
+    <button class="gear-btn" style="width:34px;height:34px;font-size:14px" onclick="confirmLeaveQuiz()" aria-label="Pause Quiz">⏸</button>
+  </div>
+
+  <div class="quiz-timer-row">
+    <span class="timer-clock">⏱️ <span id="timerText">25s</span></span>
+    <div class="timer"><i id="timerBar"></i></div>
+    <span class="quiz-qnum" id="quizCount">1 / 10</span>
+  </div>
+
+  <section class="qcard">
+    <div class="row muted" style="font-size:12px">
+      <span id="quizScore">0 correct</span>
+      <span id="quizComboBadge" style="color:#ffd86b;font-weight:900"></span>
+      <button class="btn small ghost" style="padding:3px 8px;font-size:11px" id="favoriteQuestionBtn" onclick="toggleFavorite()">☆ Save</button>
+    </div>
+    <div class="progress-dots" id="questionDots"></div>
+    <div class="question" id="questionText">Question appears here</div>
+    <div class="answers" id="answerOptions"></div>
+    <div class="feedback" id="answerFeedback" aria-live="polite"></div>
+  </section>
+
+  <div class="powerup-dock">
+    <button class="power-btn" onclick="useHint('hint')">
+      <span class="p-ico">💡</span>
+      <span>Hint</span>
+      <span class="p-cost" id="costHint">🪙 10</span>
+    </button>
+    <button class="power-btn" onclick="useHint('fifty')">
+      <span class="p-ico">🔄</span>
+      <span>50-50</span>
+      <span class="p-cost" id="costFifty">🪙 15</span>
+    </button>
+    <button class="power-btn" onclick="useHint('time')">
+      <span class="p-ico">⏱️</span>
+      <span>+10s</span>
+      <span class="p-cost">🪙 20</span>
+    </button>
+    <button class="power-btn" onclick="useHint('skip')">
+      <span class="p-ico">⏭️</span>
+      <span>Skip</span>
+      <span class="p-cost">🪙 25</span>
+    </button>
+  </div>
+</section>
+
+<!-- SCREEN: ROUND RESULT -->
+<section id="screen-result" class="screen">
+  <section class="panel" style="text-align:center">
+    <div style="font-size:48px" id="resultEmoji">🏆</div>
+    <div class="eyebrow">ROUND COMPLETE</div>
+    <h1 id="resultTitle" style="margin:6px 0">Level Complete!</h1>
+    <p class="muted" id="resultMessage">Your result</p>
+    <div style="font-size:36px;font-weight:1000;color:var(--gold)" id="resultPercent">100%</div>
+    <div class="muted" id="resultScore">5 / 5 correct</div>
+  </section>
+  <div class="grid2">
+    <div class="statbox"><span class="muted">Coins Earned</span><strong id="resultCoins">+0</strong></div>
+    <div class="statbox"><span class="muted">XP Earned</span><strong id="resultXp">+0</strong></div>
+  </div>
+  <div id="resultUnlock" class="note" style="margin:12px 0"></div>
+  <button class="btn gold full" id="resultPrimary" onclick="resultContinue()">Continue</button>
+  <button class="btn ghost full" style="margin-top:8px" onclick="nav('home')">Home</button>
+</section>
+
+<!-- SCREEN: LEADERBOARD -->
+<section id="screen-leaderboard" class="screen">
+  <div class="section-title"><span>🏆 Local Leaderboard</span><span class="chip">OFFLINE</span></div>
+  <div class="note">Stored locally on this device. Beat your own high scores and level milestones!</div>
+  <div class="panel" style="margin-top:12px"><div id="leaderRows"></div></div>
+</section>
+
+<!-- SCREEN: ACHIEVEMENTS & TITLES -->
+<section id="screen-achievements" class="screen">
+  <div class="section-title"><span>🏅 Achievements & Titles</span><span class="chip" id="badgeCount">0 earned</span></div>
+  <div id="badgeGrid" class="badge-grid"></div>
+  <div class="panel" style="margin-top:12px"><b>🎖️ Title Collection (Tap to Equip)</b><div id="titleList" class="grid2" style="margin-top:9px"></div></div>
+</section>
+
+<!-- SCREEN: PROFILE -->
+<section id="screen-profile" class="screen">
+  <div class="section-title"><span>👤 Player Profile</span><span class="chip" id="profileLevel">LEVEL 1</span></div>
+  <div class="panel">
+    <div class="row">
+      <div style="flex:1"><div class="eyebrow">PLAYER NAME</div><input id="playerName" class="field" maxlength="18" placeholder="Enter player name"></div>
+      <div style="font-size:40px">🧙</div>
+    </div>
+    <button class="btn primary full" onclick="saveProfile()">Save Profile</button>
+    <div class="grid2" style="margin-top:12px">
+      <div class="statbox"><span class="muted">Total XP</span><strong id="profileXp">0</strong></div>
+      <div class="statbox"><span class="muted">Coins</span><strong id="profileCoins">0</strong></div>
+      <div class="statbox"><span class="muted">Streak</span><strong id="profileStreak">0</strong></div>
+      <div class="statbox"><span class="muted">Accuracy</span><strong id="profileAccuracy">0%</strong></div>
+    </div>
+  </div>
+  <div class="panel"><b>🎨 Equipped & Showcase</b><div id="profileShowcase" class="grid2" style="margin-top:9px"></div></div>
+  <div class="panel">
+    <b>☁️ Optional Google Progress Backup</b>
+    <p class="muted">Play offline anytime. Connect Google only when cloud backup is configured on your host.</p>
+    <div id="googleStatus" class="note">Not connected — local device save is active.</div>
+    <button class="btn full" style="margin-top:9px" onclick="googleBackupInfo()">Continue with Google</button>
+  </div>
+</section>
+
+<!-- SCREEN: STREAK -->
+<section id="screen-streak" class="screen">
+  <div class="section-title"><span>🔥 Daily Streak</span><span class="chip" id="streakTotal">0 days</span></div>
+  <div class="panel" style="text-align:center">
+    <div style="font-size:42px">🔥</div>
+    <h2 id="streakHeadline" style="margin:6px 0">Start your streak</h2>
+    <p class="muted">Clear at least one level each day to grow your streak. Streak Shields protect missed days!</p>
+  </div>
+  <div class="panel"><b>7-Day Reward Track</b><div id="dailyTrack" class="grid2" style="margin-top:10px"></div></div>
+  <div class="btnrow">
+    <button class="btn gold" onclick="openDailyReward()">Claim 7-Day Gift</button>
+    <button class="btn" onclick="claimLoginBonus()">Daily Login Bonus</button>
+  </div>
+</section>
+
+<!-- SCREEN: COIN SHOP -->
+<section id="screen-shop" class="screen">
+  <div class="section-title"><span>🛍️ Royal Coin Shop</span><span class="chip">🪙 <b id="shopCoins">0</b></span></div>
+  <div class="note" style="margin-bottom:10px">
+    🎒 Free Power-Ups Ready: <b>💡 <span id="invHints">0</span></b> · <b>🔄 <span id="invFifties">0</span></b> · <b>🛡️ <span id="invShields">0</span> Streak Shields</b>
+  </div>
+  <div class="grid2" id="coinShop"></div>
+  <div class="premium-card" style="margin-top:12px">
+    <div class="eyebrow">ROYAL MEMBERSHIP</div>
+    <h2 style="margin:5px 0;color:var(--gold)">TILE QUIZ PREMIUM</h2>
+    <p class="muted">Includes royal frames, free hints & 50-50s, streak protection, extra category options, and exclusive badges.</p>
+    <div id="premiumState" class="note">Free plan active.</div>
+    <button class="btn gold full" style="margin-top:10px" onclick="premiumInfo()">View Monthly Premium</button>
+  </div>
+</section>
+
+<!-- SCREEN: SETTINGS -->
+<section id="screen-settings" class="screen">
+  <div class="section-title"><span>⚙️ Settings</span></div>
+  <div class="panel">
+    <div class="note" id="musicThemeStatus" style="margin-bottom:8px">🎵 Active Music System: <b>Twilight Forest (Lv 1)</b></div>
+    <label class="toggle">Background Music <input type="checkbox" id="musicToggle" checked onchange="setMusic(this.checked)"></label>
+    <label class="toggle">Sound Effects <input type="checkbox" id="soundToggle" checked onchange="setSound(this.checked)"></label>
+    <div class="muted" style="margin-top:8px">Music Volume</div><input class="range" id="musicVolume" type="range" min="0" max="100" value="45" oninput="setMusicVolume(this.value)">
+    <div class="muted" style="margin-top:8px">Sound Volume</div><input class="range" id="soundVolume" type="range" min="0" max="100" value="65" oninput="setSoundVolume(this.value)">
+    <label class="toggle">Reduced Animations <input type="checkbox" id="lowFx" onchange="setLowFx(this.checked)"></label>
+    <label class="toggle">Daily Reminder <input type="checkbox" id="reminderToggle" onchange="setReminder(this.checked)"></label>
+    <div class="toggle"><span>Language</span><select id="languageSelect" class="field" style="width:auto;margin:0" onchange="setLanguage(this.value)"><option value="en">English</option><option value="ur">اردو (Basic)</option></select></div>
+    <div class="toggle"><span>Graphics</span><select id="graphicsSelect" class="field" style="width:auto;margin:0" onchange="setGraphics(this.value)"><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></div>
+    <button class="btn full" style="margin-top:12px" onclick="exportSave()">⬇ Export Progress Backup</button>
+    <label class="btn full" style="display:block;text-align:center;margin-top:8px">⬆ Import Progress Backup<input id="importFile" type="file" accept="application/json" class="hidden" onchange="importSave(event)"></label>
+    <button class="btn danger full" style="margin-top:8px" onclick="resetProgress()">Reset All Progress</button>
+  </div>
+</section>
+
+<!-- SCREEN: MISTAKE BOOK -->
+<section id="screen-mistakes" class="screen">
+  <div class="section-title"><span>📕 Mistake Book</span><span class="chip" id="mistakeCount">0</span></div>
+  <div id="mistakeList"></div>
+</section>
+
+<!-- SCREEN: SURVIVAL MODE -->
+<section id="screen-survival" class="screen">
+  <div class="section-title"><span>♾️ Survival Mode</span><span class="chip">BEST <b id="survivalBest">0</b></span></div>
+  <div class="qcard">
+    <div class="eyebrow">ENDLESS KNOWLEDGE RUN</div>
+    <div class="question" id="survivalQuestion">Ready?</div>
+    <div id="survivalAnswers" class="answers"></div>
+    <p class="muted" style="text-align:center;margin-top:10px" id="survivalInfo">Keep answering. One wrong answer ends the run.</p>
+    <button class="btn gold full" id="survivalStart" onclick="beginSurvival()">Start Survival</button>
+  </div>
+</section>
+
+<!-- SCREEN: 60s BLITZ MODE -->
+<section id="screen-blitz" class="screen">
+  <div class="section-title"><span>⚡ 60s Time Blitz</span><span class="chip">BEST <b id="blitzBest">0</b></span></div>
+  <div class="quiz-timer-row">
+    <span class="timer-clock">⚡ <span id="blitzClock">60s</span></span>
+    <div class="timer"><i id="blitzBar"></i></div>
+    <span class="quiz-qnum">Score: <b id="blitzScore">0</b></span>
+  </div>
+  <div class="qcard">
+    <div class="question" id="blitzQuestion">Answer as many as you can in 60 seconds!</div>
+    <div id="blitzAnswers" class="answers"></div>
+    <p class="muted" style="text-align:center;margin-top:10px" id="blitzInfo">+2s per correct answer · -3s per mistake</p>
+    <button class="btn gold full" id="blitzStartBtn" onclick="beginBlitz()">Start 60s Blitz</button>
+  </div>
+</section>
+
+<!-- SCREEN: 2-PLAYER PASS & PLAY VERSUS -->
+<section id="screen-versus" class="screen">
+  <div class="section-title"><span>⚔️ 2-Player Pass & Play</span><span class="chip">LOCAL VS</span></div>
+  <div class="panel" id="versusSetupPanel">
+    <p class="muted">Play together on one device! Each player answers 5 questions in the chosen category.</p>
+    <div class="eyebrow">PLAYER 1 NAME</div>
+    <input id="vsP1Name" class="field" value="Player 1" maxlength="14">
+    <div class="eyebrow">PLAYER 2 NAME</div>
+    <input id="vsP2Name" class="field" value="Player 2" maxlength="14">
+    <div class="eyebrow">CATEGORY</div>
+    <select id="vsCategory" class="field"></select>
+    <button class="btn gold full" onclick="beginVersus()">Start Battle</button>
+  </div>
+  <div class="qcard hidden" id="versusGamePanel">
+    <div class="row"><span class="chip" id="vsTurnBadge">Player 1's Turn</span><span class="chip" id="vsScoreBadge">P1: 0 | P2: 0</span></div>
+    <div class="question" id="vsQuestion"></div>
+    <div id="vsAnswers" class="answers"></div>
+  </div>
+</section>
+
+<!-- SCREEN: WORLD MAP -->
+<section id="screen-map" class="screen">
+  <div class="section-title"><span>🌍 World Map Progress</span></div>
+  <div class="panel"><h2>Explore the Knowledge Realms</h2><p class="muted">Regions unlock as you clear level milestones.</p></div>
+  <div id="worldRegions" class="grid2"></div>
+</section>
+
+<!-- SCREEN: FAVORITES -->
+<section id="screen-favorites" class="screen">
+  <div class="section-title"><span>❤️ Favorite Questions</span></div>
+  <div id="favoriteList"></div>
+</section>
+
+<!-- SCREEN: CATEGORY CHALLENGES -->
+<section id="screen-challenges" class="screen">
+  <div class="section-title"><span>⭐ Category Mastery</span><span class="chip">25 TOPICS</span></div>
+  <div id="challengeList" class="grid2"></div>
+</section>
+
+<!-- SCREEN: QUESTION OF THE DAY -->
+<section id="screen-dailyq" class="screen">
+  <div class="section-title"><span>🌟 Question of the Day</span></div>
+  <div class="qcard">
+    <div class="eyebrow" id="dailyDate"></div>
+    <div class="question" id="dailyQuestion"></div>
+    <div id="dailyAnswers" class="answers"></div>
+    <div id="dailyFeedback" class="feedback"></div>
+  </div>
+</section>
+
+<div class="footer">TILE QUIZ · Offline-first Adventure · Local Device Save</div>
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottomnav" aria-label="Main navigation">
+  <button class="navbtn active" data-nav="home" onclick="nav('home')"><span>🏠</span>Home</button>
+  <button class="navbtn" data-nav="leaderboard" onclick="nav('leaderboard')"><span>🏆</span>Leaderboard</button>
+  <button class="navbtn" data-nav="achievements" onclick="nav('achievements')"><span>🏅</span>Achievements</button>
+  <button class="navbtn" data-nav="profile" onclick="nav('profile')"><span>👤</span>Profile</button>
+  <button class="navbtn" data-nav="settings" onclick="nav('settings')"><span>⚙️</span>Settings</button>
+</nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="modalBack" class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal" id="modalContent"></div></div>
+
+<script>
+"use strict";
+const KEY="tileQuizProfessionalV1";
+const CATEGORIES=["Animals","Birds","History","Islamic Knowledge","Cricket","Hockey","Crypto (Educational)","Vegetables","Fruits","Fast Food","Company Names","Science","Technology","Countries","Capitals","Famous Personalities","Geography","Space & Planets","Cars & Brands","Football","Movies & Entertainment","Computer Knowledge","Inventions","General Knowledge","Pakistan Knowledge"];
+
+const CAT_ICONS={
+  "Animals":["🦁","🐘"],"Birds":["🦜","🦅"],"History":["🏛️","📜"],"Islamic Knowledge":["🕌","🌙"],
+  "Cricket":["🏏","🏆"],"Hockey":["🏑","🥇"],"Crypto (Educational)":["🪙","🔐"],"Vegetables":["🥕","🥦"],
+  "Fruits":["🥭","🍓"],"Fast Food":["🍔","🍕"],"Company Names":["🏢","📱"],"Science":["🧪","⚛️"],
+  "Technology":["💻","🤖"],"Countries":["🌍","🗺️"],"Capitals":["🏰","🏛️"],"Famous Personalities":["👑","🎖️"],
+  "Geography":["🏔️","🌊"],"Space & Planets":["🪐","🚀"],"Cars & Brands":["🏎️","⚙️"],"Football":["⚽","🥅"],
+  "Movies & Entertainment":["🎬","🍿"],"Computer Knowledge":["🖥️","⌨️"],"Inventions":["💡","🔧"],
+  "General Knowledge":["🧠","📚"],"Pakistan Knowledge":["🇵🇰","⛰️"]
+};
+
+const BANK={
+"Animals":[["Which animal is the largest land mammal?","African elephant",["Giraffe","Hippopotamus","Rhinoceros"],"Elephants are the heaviest land animals."],["What do pandas mainly eat?","Bamboo",["Fish","Grasshoppers","Meat"],"This plant makes up most of a giant panda's diet."],["Which animal is known for changing its skin colour?","Chameleon",["Koala","Zebra","Otter"],"It is a type of lizard."],["What is a baby frog called?","Tadpole",["Cub","Calf","Chick"],"It begins life in water."],["Which mammal can fly?","Bat",["Squirrel","Penguin","Ostrich"],"It uses wings made of skin."],["Which is the fastest land animal?","Cheetah",["Lion","Horse","Gazelle"],"It can reach over 100 km/h in short bursts."],["How many legs does a spider have?","8",["6","10","12"],"Spiders are arachnids, not insects."],["Which animal is known as the Ship of the Desert?","Camel",["Donkey","Horse","Yak"],"It stores fat in its hump."],["What is the largest ocean mammal?","Blue whale",["Orca","Dolphin","Walrus"],"It is the largest animal ever known to live."],["Which animal sleeps standing up?","Horse",["Dog","Cat","Rabbit"],"Its leg joints can lock while resting."]],
+"Birds":[["Which bird is famous for mimicking sounds?","Parrot",["Eagle","Swan","Flamingo"],"Many species can imitate human speech."],["Which bird cannot fly and lives in Antarctica?","Penguin",["Falcon","Crow","Pigeon"],"It is an excellent swimmer."],["What is the fastest bird in a dive?","Peregrine falcon",["Owl","Peacock","Sparrow"],"It hunts by diving through the air."],["What do birds use to breathe?","Lungs",["Gills","Skin only","Spiracles"],"Birds also have air sacs."],["Which bird is a symbol of peace?","Dove",["Vulture","Crow","Hawk"],"It is often shown with an olive branch."],["Which is the largest living bird?","Ostrich",["Emu","Albatross","Condor"],"It is native to Africa and cannot fly."],["Which bird can fly backwards?","Hummingbird",["Robin","Seagull","Woodpecker"],"Its wings beat very rapidly."],["Which nocturnal bird can rotate its head almost 270 degrees?","Owl",["Pelican","Stork","Heron"],"It hunts mostly at night."],["Which bird is famous for its colourful tail fan?","Peacock",["Flamingo","Toucan","Crane"],"The male displays bright iridescent feathers."],["Which bird lays the largest eggs?","Ostrich",["Eagle","Swan","Turkey"],"One egg can weigh over 1.4 kg."]],
+"History":[["The ancient pyramids are most associated with which country?","Egypt",["Greece","Mexico","India"],"The Giza pyramids are near Cairo."],["Who was the first person to walk on the Moon?","Neil Armstrong",["Yuri Gagarin","Buzz Aldrin","Michael Collins"],"He was part of Apollo 11."],["The ancient city of Rome was the centre of which empire?","Roman Empire",["Mongol Empire","Ottoman Empire","Mughal Empire"],"Its name gives the empire its title."],["The Great Wall is in which country?","China",["Japan","South Korea","Thailand"],"It is a historic fortification."],["Who founded the Mughal Empire in India?","Babur",["Akbar","Shah Jahan","Aurangzeb"],"He established Mughal rule in 1526."],["In which year did World War II end?","1945",["1939","1942","1950"],"It ended six years after beginning in 1939."],["Who built the Taj Mahal?","Shah Jahan",["Akbar","Humayun","Jahangir"],"It was built in Agra."],["Which ancient civilization built Machu Picchu?","Inca",["Maya","Aztec","Olmec"],"It is high in the Andes of Peru."],["Who was the first President of the United States?","George Washington",["Abraham Lincoln","Thomas Jefferson","John Adams"],"He served from 1789 to 1797."],["Which ship famously sank on its maiden voyage in 1912?","RMS Titanic",["Lusitania","Britannic","Bismarck"],"It struck an iceberg in the North Atlantic."]],
+"Islamic Knowledge":[["What is the holy book of Islam?","The Quran",["Torah","Bible","Psalms"],"Muslims believe it is the final revelation."],["How many pillars of Islam are there?","Five",["Three","Four","Six"],"They form the foundation of Islamic practice."],["In which month do Muslims fast?","Ramadan",["Muharram","Shawwal","Safar"],"It is the ninth month of the Islamic calendar."],["What is the direction of prayer called?","Qibla",["Mihrab","Minbar","Ihram"],"Muslims face the Kaaba in prayer."],["Which city is home to the Kaaba?","Makkah",["Madinah","Jerusalem","Cairo"],"It is in Saudi Arabia."],["How many daily obligatory prayers are there in Islam?","Five",["Three","Four","Seven"],"Fajr, Dhuhr, Asr, Maghrib, and Isha."],["Which Prophet built the Ark?","Prophet Nuh (AS)",["Prophet Musa (AS)","Prophet Isa (AS)","Prophet Yusuf (AS)"],"He saved believers and pairs of animals from the flood."],["What is the charity given by eligible Muslims called?","Zakat",["Sadaqah only","Fidyah","Kaffarah"],"It is one of the Five Pillars."],["In which city is Masjid an-Nabawi located?","Madinah",["Makkah","Taif","Jeddah"],"It is the Prophet's Mosque."],["How many Surahs are in the Holy Quran?","114",["99","110","120"],"It begins with Surah Al-Fatihah and ends with Surah An-Nas."]],
+"Cricket":[["How many players are on a cricket team on the field?","11",["9","10","12"],"A standard side fields eleven players."],["How many balls are in a standard over?","6",["5","8","10"],"A bowler delivers this many legal balls."],["What is a score of 100 runs called?","Century",["Half-century","Maiden","Duck"],"It is one hundred runs by a batter."],["Which country won the 1992 Cricket World Cup?","Pakistan",["India","Australia","England"],"Imran Khan captained the winning team."],["What does LBW stand for?","Leg Before Wicket",["Long Bat Win","Left Ball Wide","Leg By Wicket"],"It is a mode of dismissal."],["What is a score of zero runs by a batter called?","Duck",["Goose","Blank","Maiden"],"Getting out without scoring is a duck."],["How many stumps are at each end of a cricket pitch?","3",["2","4","5"],"Two bails rest on top of them."],["What is an over in which no runs are scored off the bat?","Maiden over",["Dead over","Super over","Power over"],"The bowler concedes zero runs."],["Which country won the inaugural 2007 ICC T20 World Cup?","India",["Pakistan","Sri Lanka","Australia"],"They defeated Pakistan in the final."],["What is the length of a standard cricket pitch between wickets?","22 yards",["18 yards","25 yards","30 yards"],"Equivalent to 20.12 metres."]],
+"Hockey":[["How many players from one field hockey team are on the field?","11",["7","9","12"],"The goalkeeper is included."],["What is used to move the ball in field hockey?","A stick",["A bat","A racket","A club"],"Players use a curved implement."],["What is the playing surface for modern field hockey usually?","Artificial turf",["Sand","Ice","Wood"],"Many international matches use synthetic turf."],["Which country has a strong historic record in field hockey?","Pakistan",["Brazil","Canada","Norway"],"Pakistan has won multiple Olympic and World Cup titles."],["What colour card means a player is temporarily suspended?","Yellow card",["Blue card","White card","Purple card"],"A yellow card gives at least a 5-minute suspension."],["Which side of a field hockey stick can legally hit the ball?","Flat side only",["Both sides","Rounded side","Edge only"],"Using the back of the stick is a foul."],["How many halves are in a traditional field hockey match?","Two halves (or four quarters)",["Three periods","Five sets","Six rounds"],"Modern international matches use four 15-minute quarters."],["What is a goal scored from inside the shooting circle called?","Field goal",["Corner kick","Free throw","Drop goal"],"Goals must be struck from inside the D."],["Which international body governs field hockey?","FIH",["FIFA","ICC","BWF"],"International Hockey Federation."],["What colour card permanently sends a player off in field hockey?","Red card",["Green card","Orange card","Black card"],"The player cannot return to the match."]],
+"Crypto (Educational)":[["What is a blockchain?","A distributed digital ledger",["A type of banknote","A computer monitor","A password manager"],"It records transactions across a network."],["What does cryptocurrency use to secure transactions?","Cryptography",["Barcodes","Magnetic tape","Radio waves"],"The word itself points to this method."],["What is a private key used for?","Authorizing access to crypto assets",["Finding public Wi-Fi","Measuring internet speed","Creating a username"],"It must be kept secret."],["Are cryptocurrency prices guaranteed to rise?","No",["Yes, always","Only on weekends","Only for Bitcoin"],"Prices can be volatile and losses are possible."],["What is a crypto wallet mainly used to manage?","Keys and blockchain addresses",["Physical coins","Email attachments","Computer files only"],"It helps users interact with blockchain networks."],["Who created Bitcoin under a pseudonym?","Satoshi Nakamoto",["Vitalik Buterin","Elon Musk","Charlie Lee"],"The whitepaper was published in 2008."],["What is a stablecoin designed to do?","Maintain a steady value pegged to an asset",["Double every month","Mine faster","Replace passwords"],"Often pegged to the US dollar."],["What does DeFi stand for?","Decentralized Finance",["Digital File","Default Firewall","Direct Fiscal"],"Financial services built on blockchains."],["What is 'mining' in Proof-of-Work blockchains?","Validating transactions and securing blocks",["Digging gold","Deleting old accounts","Printing paper money"],"Computers solve cryptographic puzzles."],["Should you ever share your wallet's 12-word seed phrase?","Never",["Yes, with support","Only on social media","With friends"],"Anyone with the seed phrase controls the funds."]],
+"Vegetables":[["Which vegetable is commonly orange and rich in beta-carotene?","Carrot",["Cucumber","Cauliflower","Onion"],"The pigment gives it its colour."],["Which part of a potato do we eat?","Stem tuber",["Root hair","Flower","Seed"],"It is an underground modified stem."],["Which vegetable is known for its layers?","Onion",["Pea","Pepper","Spinach"],"It has concentric fleshy layers."],["Broccoli belongs to which plant family?","Cabbage family",["Grass family","Rose family","Palm family"],"It is related to cauliflower."],["Which vegetable is often used to make pickles?","Cucumber",["Corn","Lettuce","Pumpkin"],"It is commonly pickled in vinegar or brine."],["Which leafy green vegetable is rich in iron and famously eaten by Popeye?","Spinach",["Celery","Turnip","Radish"],"It is packed with vitamins and minerals."],["Which vegetable is purple on the outside and spongy inside?","Eggplant (Brinjal)",["Zucchini","Leek","Asparagus"],"Also known as aubergine."],["Which root vegetable is bright red and used in salads?","Beetroot",["Parsnip","Garlic","Ginger"],"Its juice can stain hands red."],["Which vegetable is made of cloves inside a bulb?","Garlic",["Shallot","Cabbage","Okra"],"Widely used for flavouring food."],["Which vegetable is also known as lady's finger?","Okra (Bhindi)",["Bitter gourd","Bottle gourd","Turnip"],"Common in South Asian cooking."]],
+"Fruits":[["Which fruit is known for having seeds on its outside?","Strawberry",["Apple","Orange","Mango"],"The small structures on its surface are achenes."],["Which fruit is a major source of vitamin C?","Orange",["Coconut","Avocado","Fig"],"Citrus fruits are well known for this vitamin."],["Which fruit is called the king of fruits in South Asia?","Mango",["Banana","Guava","Pear"],"It is especially popular in summer."],["Which fruit is dried to make raisins?","Grapes",["Plums","Apples","Dates"],"They are dried grapes."],["Which fruit grows in a bunch and is botanically a berry?","Banana",["Peach","Cherry","Pineapple"],"Botanically, it is classified as a berry."],["Which large fruit is green outside and red with black seeds inside?","Watermelon",["Papaya","Kiwi","Lychee"],"It is over 90% water."],["Which fruit has a spiky crown and sweet yellow flesh?","Pineapple",["Pomegranate","Guava","Apricot"],"It is a tropical fruit."],["Which fruit is filled with hundreds of juicy red jewel-like seeds?","Pomegranate",["Plum","Peach","Pear"],"The seeds are called arils."],["Which green fruit is creamy and used to make guacamole?","Avocado",["Lime","Honeydew","Olive"],"It contains healthy fats."],["Which dried fruit is traditionally eaten to break a fast in Ramadan?","Dates",["Figs","Apricots","Prunes"],"Palm trees produce this sweet fruit."]],
+"Fast Food":[["Which food is traditionally made with a bun and patty?","Burger",["Sushi","Porridge","Curry"],"It is a common sandwich-style fast food."],["Which country is associated with the origin of pizza?","Italy",["Canada","China","Mexico"],"The modern style developed in Naples."],["What is the main ingredient in French fries?","Potato",["Rice","Wheat","Lentil"],"They are cut and fried pieces of this vegetable."],["Which food is usually folded around a filling in a tortilla?","Taco",["Donut","Pancake","Muffin"],"It is a Mexican dish."],["What is hummus mainly made from?","Chickpeas",["Potatoes","Apples","Corn"],"It is a dip made with legumes."],["Which popular street food wrap is rolled in flatbread with grilled meat?","Shawarma",["Croissant","Waffle","Bagel"],"Originated in the Middle East."],["What dairy product is melted on top of a classic Margherita pizza?","Mozzarella cheese",["Butter","Cream cheese","Yogurt"],"It stretches when melted."],["Which fried dough ring is often glazed or topped with sprinkles?","Donut",["Pretzel","Samosa","Churro"],"A sweet snack."],["What is the crispy triangular South Asian snack filled with spiced potatoes?","Samosa",["Spring roll","Kebab","Naan"],"Very popular at tea time."],["Which condiment is primarily made from tomatoes, vinegar, and sugar?","Ketchup",["Mustard","Mayonnaise","Soy sauce"],"Commonly served with fries."]],
+"Company Names":[["Which company makes the iPhone?","Apple",["Samsung","Sony","Nokia"],"Its logo is a fruit."],["Which company developed Windows?","Microsoft",["Google","Intel","Adobe"],"It is a major software company."],["Which company owns YouTube?","Google",["Meta","Amazon","Netflix"],"It is part of Alphabet."],["Which company makes PlayStation?","Sony",["Nintendo","Sega","Microsoft"],"It is a Japanese electronics company."],["Which company is known for the Galaxy phone series?","Samsung",["Apple","Xiaomi","Motorola"],"It is a South Korean company."],["Which company was founded by Jeff Bezos as an online bookstore?","Amazon",["eBay","Alibaba","Shopify"],"Now a global e-commerce and cloud giant."],["Which company owns Instagram and WhatsApp?","Meta",["Google","X","Snapchat"],"Formerly named Facebook Inc."],["Which company produces the Switch gaming console?","Nintendo",["Sony","Microsoft","Valve"],"Creator of Mario and Zelda."],["Which company makes electric cars like Model S and Model 3?","Tesla",["Ford","Rivian","Lucid"],"Led by Elon Musk."],["Which company is famous for its 'Just Do It' slogan?","Nike",["Adidas","Puma","Reebok"],"Named after the Greek goddess of victory."]],
+"Science":[["What is the chemical formula for water?","H₂O",["CO₂","O₂","NaCl"],"Each molecule contains hydrogen and oxygen."],["Which planet is known as the Red Planet?","Mars",["Venus","Jupiter","Mercury"],"Iron oxide gives its surface a reddish appearance."],["What force keeps planets in orbit around the Sun?","Gravity",["Friction","Magnetism","Sound"],"It attracts objects with mass."],["What is the centre of an atom called?","Nucleus",["Electron cloud","Molecule","Cell"],"It contains protons and neutrons."],["Which gas do plants absorb during photosynthesis?","Carbon dioxide",["Oxygen","Nitrogen","Helium"],"Plants use it to make sugars."],["What is the boiling point of water at sea level?","100°C",["50°C","80°C","120°C"],"Equals 212°F."],["Which organ pumps blood throughout the human body?","Heart",["Lungs","Liver","Kidney"],"It beats roughly 100,000 times a day."],["What is the speed of light approximately?","300,000 km/s",["3,000 km/s","30,000 km/s","3,000,000 km/s"],"Nothing travels faster in a vacuum."],["Which vitamin do humans get from sunlight exposure?","Vitamin D",["Vitamin A","Vitamin B12","Vitamin K"],"Important for bone health."],["What is the chemical symbol for gold?","Au",["Ag","Gd","Go"],"From the Latin word 'aurum'."]],
+"Technology":[["What does CPU stand for?","Central Processing Unit",["Computer Power Utility","Central Program User","Core Processing Upload"],"It is often called the computer's brain."],["What does Wi-Fi provide?","Wireless network connectivity",["Electricity","Satellite television only","Printer ink"],"It connects devices to a network without cables."],["Which is an example of an operating system?","Android",["HTML","USB","JPEG"],"It manages device hardware and apps."],["What does URL identify?","A web resource address",["A battery type","A graphics card","A sound format"],"It is the address used to locate a resource."],["What does AI stand for?","Artificial Intelligence",["Automatic Internet","Applied Input","Advanced Interface"],"It refers to machine-based intelligent capabilities."],["What does USB stand for?","Universal Serial Bus",["United System Base","Ultra Speed Byte","User Storage Block"],"Standard port for connecting devices."],["What does GPS use to determine your location?","Satellites",["Underground cables","Bluetooth beacons","AM radio"],"Global Positioning System."],["What does PDF stand for?","Portable Document Format",["Personal Data File","Printed Digital Form","Public Document Folder"],"Created by Adobe."],["Which wireless technology is used for short-range headphone connections?","Bluetooth",["NFC only","Ethernet","HDMI"],"Named after a 10th-century king."],["What does SSD stand for in modern computers?","Solid State Drive",["Super Speed Disk","System Storage Device","Serial Data Drive"],"Faster than traditional spinning hard drives."]],
+"Countries":[["Which is the largest country by land area?","Russia",["Canada","China","United States"],"It spans Europe and Asia."],["Which country has the city of Tokyo?","Japan",["China","Thailand","Vietnam"],"Tokyo is its capital."],["Which country is shaped like a boot?","Italy",["Portugal","Greece","Norway"],"It is in southern Europe."],["Which country has the maple leaf on its flag?","Canada",["Australia","Austria","Denmark"],"The leaf is its national symbol."],["Which country is home to the ancient city of Petra?","Jordan",["Egypt","Iraq","Lebanon"],"Petra is a famous archaeological site."],["Which country has the largest population in the world?","India",["United States","Indonesia","Brazil"],"Over 1.4 billion people."],["Which country is known as the Land of the Rising Sun?","Japan",["China","South Korea","Philippines"],"Its flag features a red sun disc."],["Which country is both a continent and a nation?","Australia",["Greenland","Madagascar","Iceland"],"Located in the Southern Hemisphere."],["Which South American country is famous for Carnival and the Amazon?","Brazil",["Argentina","Chile","Colombia"],"Portuguese is its official language."],["Which European country is famous for windmills, tulips, and canals?","Netherlands",["Belgium","Switzerland","Sweden"],"Also called Holland."]],
+"Capitals":[["What is the capital of Pakistan?","Islamabad",["Karachi","Lahore","Peshawar"],"It became the capital in the 1960s."],["What is the capital of Japan?","Tokyo",["Kyoto","Osaka","Hiroshima"],"It is one of the world's largest metropolitan areas."],["What is the capital of France?","Paris",["Lyon","Marseille","Nice"],"The Eiffel Tower is located there."],["What is the capital of Türkiye?","Ankara",["Istanbul","Izmir","Antalya"],"It is not Istanbul."],["What is the capital of Australia?","Canberra",["Sydney","Melbourne","Perth"],"It was selected as a compromise between two major cities."],["What is the capital of the United Kingdom?","London",["Manchester","Birmingham","Edinburgh"],"Located on the River Thames."],["What is the capital of Saudi Arabia?","Riyadh",["Jeddah","Makkah","Dammam"],"Located in the center of the Arabian Peninsula."],["What is the capital of China?","Beijing",["Shanghai","Guangzhou","Shenzhen"],"Home to the Forbidden City."],["What is the capital of Egypt?","Cairo",["Alexandria","Giza","Luxor"],"Situated near the Nile Delta."],["What is the capital of Germany?","Berlin",["Munich","Frankfurt","Hamburg"],"Reunified in 1990."]],
+"Famous Personalities":[["Who is known for developing the theory of relativity?","Albert Einstein",["Isaac Newton","Galileo Galilei","Nikola Tesla"],"He was a theoretical physicist."],["Who is widely known as the founder of Pakistan?","Muhammad Ali Jinnah",["Allama Iqbal","Liaquat Ali Khan","Sir Syed Ahmad Khan"],"He was Pakistan's first Governor-General."],["Who painted the Mona Lisa?","Leonardo da Vinci",["Pablo Picasso","Vincent van Gogh","Claude Monet"],"He was an Italian Renaissance artist."],["Who was the first woman to win a Nobel Prize?","Marie Curie",["Ada Lovelace","Rosalind Franklin","Jane Goodall"],"She won the Nobel Prize in Physics in 1903."],["Who wrote the play Romeo and Juliet?","William Shakespeare",["Charles Dickens","Jane Austen","Mark Twain"],"He was an English playwright."],["Who is known as the Poet of the East (Shair-e-Mashriq)?","Allama Muhammad Iqbal",["Mirza Ghalib","Faiz Ahmed Faiz","Josh Malihabadi"],"He inspired the Pakistan Movement."],["Who formulated the three laws of motion and universal gravitation?","Isaac Newton",["Albert Einstein","Stephen Hawking","Niels Bohr"],"Inspired by a falling apple."],["Who was the youngest Nobel Peace Prize laureate?","Malala Yousafzai",["Greta Thunberg","Nelson Mandela","Mother Teresa"],"Awarded in 2014 for girls' education advocacy."],["Who co-founded Microsoft?","Bill Gates",["Steve Jobs","Mark Zuckerberg","Larry Page"],"Founded with Paul Allen in 1975."],["Who was the civil rights leader famous for his 'I Have a Dream' speech?","Martin Luther King Jr.",["Malcolm X","Nelson Mandela","Rosa Parks"],"Delivered in 1963."]],
+"Geography":[["What is the longest river in South America?","Amazon River",["Nile","Danube","Thames"],"It flows through the world's largest tropical rainforest."],["Which ocean is the largest?","Pacific Ocean",["Atlantic Ocean","Indian Ocean","Arctic Ocean"],"It covers more area than any other ocean."],["Mount Everest is part of which mountain range?","Himalayas",["Andes","Alps","Rockies"],"It lies on the Nepal-China border."],["What imaginary line divides Earth into Northern and Southern Hemispheres?","Equator",["Prime Meridian","Tropic of Cancer","International Date Line"],"It is at zero degrees latitude."],["Which desert is the largest hot desert?","Sahara",["Gobi","Kalahari","Atacama"],"It stretches across North Africa."],["What is the longest river in Africa?","Nile River",["Congo River","Niger River","Zambezi River"],"Flows northward into the Mediterranean Sea."],["How many continents are there on Earth?","Seven",["Five","Six","Eight"],"Asia, Africa, North America, South America, Antarctica, Europe, Australia."],["Which is the smallest continent by land area?","Australia",["Europe","Antarctica","South America"],"Also a single country."],["What is a piece of land surrounded by water on three sides called?","Peninsula",["Island","Archipelago","Isthmus"],"Example: Arabian Peninsula."],["Which strait separates Asia from North America?","Bering Strait",["Strait of Gibraltar","Strait of Hormuz","Malacca Strait"],"Between Russia and Alaska."]],
+"Space & Planets":[["Which planet has the most prominent ring system?","Saturn",["Earth","Mars","Mercury"],"Its rings are made mostly of ice and rock."],["What is the closest star to Earth?","The Sun",["Sirius","Proxima Centauri","Polaris"],"It is at the centre of our solar system."],["How many planets are in our solar system?","Eight",["Seven","Nine","Ten"],"Pluto is classified as a dwarf planet."],["What galaxy contains our solar system?","Milky Way",["Andromeda","Whirlpool","Sombrero"],"It is a barred spiral galaxy."],["What is a light-year a measure of?","Distance",["Time","Brightness","Mass"],"It is how far light travels in one year."],["Which is the largest planet in our solar system?","Jupiter",["Saturn","Neptune","Uranus"],"Famous for its Great Red Spot."],["Which planet is the hottest in our solar system?","Venus",["Mercury","Mars","Jupiter"],"Due to a thick carbon dioxide greenhouse atmosphere."],["What is Earth's only natural satellite?","The Moon",["Phobos","Europa","Titan"],"Orbits Earth every ~27.3 days."],["Which planet is closest to the Sun?","Mercury",["Venus","Earth","Mars"],"It has the shortest year in the solar system."],["What do we call a region in space where gravity is so strong that even light cannot escape?","Black hole",["Nebula","Supernova","Pulsar"],"Formed from collapsed massive stars."]],
+"Cars & Brands":[["Which company makes the Corolla?","Toyota",["Honda","Nissan","Mazda"],"It is a Japanese carmaker."],["Which brand has a three-pointed star logo?","Mercedes-Benz",["BMW","Audi","Volvo"],"The symbol is associated with land, sea and air engines."],["Which country is the automaker Ferrari from?","Italy",["Germany","France","Japan"],"Its headquarters are in Maranello."],["What does EV commonly stand for in cars?","Electric Vehicle",["Engine Valve","Extra Velocity","Eco Van"],"It uses an electric motor for propulsion."],["Which company makes the Civic?","Honda",["Toyota","Hyundai","Kia"],"It is a compact car model."],["Which brand uses four interlocking rings as its logo?","Audi",["BMW","Volkswagen","Porsche"],"A German luxury automaker."],["Which Italian brand has a charging bull as its emblem?","Lamborghini",["Ferrari","Maserati","Alfa Romeo"],"Known for supercars like Aventador and Huracán."],["Which company makes the Mustang?","Ford",["Chevrolet","Dodge","Chrysler"],"An iconic American muscle car."],["Which South Korean automaker produces the Sportage and Seltos?","Kia",["Hyundai","Genesis","SsangYong"],"Part of the Hyundai Motor Group."],["What does ABS stand for in vehicle safety?","Anti-lock Braking System",["Automatic Brake Sensor","Air Bag System","Axle Balance Speed"],"Prevents wheels from locking during hard braking."]],
+"Football":[["How many players does a football team have on the field?","11",["9","10","12"],"The goalkeeper is included."],["How long is a standard football match, excluding added time?","90 minutes",["60 minutes","80 minutes","100 minutes"],"It has two 45-minute halves."],["What is the biggest international football tournament?","FIFA World Cup",["Copa del Rey","UEFA Super Cup","FA Cup"],"National teams compete in it."],["Which body governs world association football?","FIFA",["ICC","FIBA","IOC"],"Its name includes the word international."],["What is it called when a player scores three goals in a match?","Hat-trick",["Triple kick","Three-peat","Goal set"],"It is a common football term."],["Which country has won the most FIFA World Cup titles?","Brazil",["Germany","Argentina","Italy"],"They have won five titles."],["Which player is allowed to handle the ball inside the penalty area?","Goalkeeper",["Captain","Defender","Striker"],"Only within their own box."],["How far is the penalty spot from the goal line?","12 yards (11 metres)",["6 yards","18 yards","20 yards"],"Used for penalty kicks."],["Which country won the 2022 FIFA World Cup?","Argentina",["France","Brazil","Croatia"],"Captained by Lionel Messi."],["What colour card means a player is sent off the pitch?","Red card",["Yellow card","Blue card","White card"],"Two yellow cards equal a red card."]],
+"Movies & Entertainment":[["Which award is associated with the American film industry?","Academy Award",["Grammy","Booker Prize","Pulitzer Prize"],"It is also called an Oscar."],["What is the name of the fictional wizard school in Harry Potter?","Hogwarts",["Narnia","Nevermore","Rivendell"],"Harry attends this school."],["Which animated film features a clownfish named Nemo?","Finding Nemo",["Toy Story","Cars","Up"],"It is a Pixar film."],["What is a film script also called?","Screenplay",["Blueprint","Scorecard","Storyboard only"],"It contains dialogue and action."],["Which platform is known for streaming films and series?","Netflix",["Excel","Photoshop","GitHub"],"It is a subscription entertainment service."],["Who is the superhero alter ego of Bruce Wayne?","Batman",["Superman","Spider-Man","Iron Man"],"Protector of Gotham City."],["Which 1994 Disney animated movie features Simba?","The Lion King",["Aladdin","Tarzan","Mulan"],"Set in the African Pride Lands."],["What is the name of the cowboy toy in Toy Story?","Woody",["Buzz Lightyear","Rex","Slinky"],"Voiced by Tom Hanks."],["Which movie franchise features Jedi and Sith?","Star Wars",["Star Trek","Dune","Avatar"],"Created by George Lucas."],["What colour pill does Neo take in The Matrix?","Red pill",["Blue pill","Green pill","Yellow pill"],"To see how deep the rabbit hole goes."]],
+"Computer Knowledge":[["What does RAM stand for?","Random Access Memory",["Read All Memory","Rapid Action Machine","Run Access Mode"],"It is temporary working memory."],["Which device is used to point and click?","Mouse",["Monitor","Speaker","Router"],"It is a common input device."],["What is the common file extension for a web page?","HTML",["MP3","EXE","ZIP"],"It stands for HyperText Markup Language."],["Which number system do computers use at the lowest level?","Binary",["Decimal","Roman","Hexadecimal only"],"It uses zero and one."],["What is phishing?","A deceptive attempt to steal information",["A cooling method","A coding language","A backup format"],"It is a type of online scam."],["How many bits are in one byte?","8",["4","16","32"],"Standard unit of digital information."],["Which key combination is commonly used to copy selected text?","Ctrl + C",["Ctrl + V","Ctrl + X","Ctrl + Z"],"Paste is Ctrl + V."],["What does GUI stand for?","Graphical User Interface",["General Utility Input","Global User Internet","Graphic Unit Index"],"Allows users to interact with icons and windows."],["Which software protects a computer against viruses and malware?","Antivirus",["Spreadsheet","Compiler","Defragmenter"],"Scans and blocks threats."],["What does HTTP stand for?","HyperText Transfer Protocol",["High Tech Transfer Program","Host Text Type Protocol","Hyperlink Text Tool"],"Foundation of web data communication."]],
+"Inventions":[["Who is commonly credited with inventing the telephone?","Alexander Graham Bell",["Thomas Edison","James Watt","Guglielmo Marconi"],"He received a telephone patent in 1876."],["Who developed the practical incandescent light bulb?","Thomas Edison",["Isaac Newton","Charles Darwin","Louis Pasteur"],"He commercialized electric lighting."],["Who is associated with the first successful powered airplane flight?","Wright brothers",["Montgolfier brothers","Lumière brothers","Marx brothers"],"They flew at Kitty Hawk in 1903."],["What invention is Johannes Gutenberg famous for in Europe?","Movable-type printing press",["Steam engine","Telephone","Microscope"],"It helped make books more widely available."],["Who developed the World Wide Web?","Tim Berners-Lee",["Bill Gates","Steve Jobs","Alan Turing"],"He proposed it at CERN."],["Who discovered penicillin, the first true antibiotic?","Alexander Fleming",["Louis Pasteur","Robert Koch","Edward Jenner"],"Discovered in 1928."],["Who invented the radio communication system?","Guglielmo Marconi",["Nikola Tesla","Heinrich Hertz","Michael Faraday"],"Sent transatlantic wireless signals."],["Who is known as the Father of the Computer for designing the Analytical Engine?","Charles Babbage",["Alan Turing","John von Neumann","Blaise Pascal"],"A 19th-century mathematician."],["Who invented dynamite and established the Nobel Prizes?","Alfred Nobel",["Marie Curie","Dmitri Mendeleev","Robert Oppenheimer"],"A Swedish chemist and engineer."],["Who invented the steam engine improvements that powered the Industrial Revolution?","James Watt",["George Stephenson","Henry Ford","Rudolf Diesel"],"The unit of power 'watt' is named after him."]],
+"General Knowledge":[["How many days are in a leap year?","366",["364","365","367"],"February has 29 days in that year."],["Which is the hardest natural substance commonly known?","Diamond",["Quartz","Gold","Iron"],"It ranks 10 on the Mohs scale."],["What is the currency of Japan?","Yen",["Won","Yuan","Baht"],"Its symbol is ¥."],["How many colours are traditionally named in a rainbow?","Seven",["Five","Six","Eight"],"The traditional list starts with red and ends with violet."],["Which instrument measures temperature?","Thermometer",["Barometer","Compass","Altimeter"],"It measures how hot or cold something is."],["How many hours are in three days?","72",["48","60","96"],"24 hours × 3 = 72 hours."],["Which gas makes up most of Earth's atmosphere?","Nitrogen",["Oxygen","Carbon dioxide","Argon"],"About 78% of the air is nitrogen."],["How many sides does a hexagon have?","Six",["Five","Seven","Eight"],"Hexa means six."],["Which metal is liquid at room temperature?","Mercury",["Lead","Aluminium","Zinc"],"Used in traditional thermometers."],["What is the main language spoken in Brazil?","Portuguese",["Spanish","French","English"],"Unlike most South American countries."]],
+"Pakistan Knowledge":[["What is the national language of Pakistan?","Urdu",["Punjabi","Sindhi","Pashto"],"It is the national language; several regional languages are also spoken."],["Which is the highest mountain in Pakistan?","K2",["Nanga Parbat","Rakaposhi","Tirich Mir"],"It is the world's second-highest mountain."],["When is Pakistan's Independence Day?","14 August",["23 March","6 September","25 December"],"It marks independence in 1947."],["What is the national animal of Pakistan?","Markhor",["Snow leopard","Lion","Chinkara"],"It is a wild goat with spiral horns."],["Which river is the longest in Pakistan?","Indus River",["Jhelum","Chenab","Ravi"],"It is central to the country's water system."],["What is the national flower of Pakistan?","Jasmine",["Rose","Sunflower","Lotus"],"Locally called Chambeli."],["Which city is known as the City of Lights in Pakistan?","Karachi",["Lahore","Islamabad","Faisalabad"],"Pakistan's largest city and port."],["What is the national sport of Pakistan?","Field Hockey",["Cricket","Squash","Kabaddi"],"Pakistan has won 4 Hockey World Cups."],["Which province is the largest by land area in Pakistan?","Balochistan",["Punjab","Sindh","Khyber Pakhtunkhwa"],"Covers roughly 44% of Pakistan's land."],["Where is Minar-e-Pakistan located?","Lahore",["Islamabad","Karachi","Multan"],"Built at Iqbal Park where the Lahore Resolution was passed."]]
+};
+
+const BADGES=[["🌱","First Steps",s=>s.level>1],["🧠","Perfect Scholar",s=>s.perfectRounds>=1],["🗺️","Explorer",s=>s.level>=5],["💰","Coin Collector",s=>s.coins>=500],["🔥","Streak Keeper",s=>s.streak>=7],["💎","Treasure Hunter",s=>s.treasures>=3],["📕","Learner",s=>s.mistakes.length>=5],["♾️","Survivor",s=>s.survivalBest>=20],["🌟","Daily Star",s=>s.dailyQuestionClaimed],["👑","Quiz Royalty",s=>s.level>=10]];
+const TITLES=[["Rookie Scholar",s=>true],["Curious Explorer",s=>s.level>=2],["Science Expert",s=>s.categoryWins.Science>=1],["Pakistan Pro",s=>s.categoryWins["Pakistan Knowledge"]>=1],["Quiz Master",s=>s.perfectRounds>=5],["Survival Legend",s=>s.survivalBest>=25],["Royal Scholar",s=>s.level>=20]];
+const REGIONS=[["Whispering Woods",1],["Desert of Discovery",5],["Crystal Mountains",10],["Ocean of Ideas",15],["Royal Knowledge Realm",25]];
+const SHOP=[
+  ["Bronze Frame","frame",100],
+  ["Violet Frame","frame",180],
+  ["Royal Purple Theme","theme",250],
+  ["Golden Title","title",350],
+  ["3 Free Hints","hints",80],
+  ["3 Free 50-50s","fifty",110],
+  ["Streak Shield","shield",220],
+  ["Mystery Chest","chest",150]
+];
+const DAILY=[25,50,75,100,150,200,500];
+
+function fresh(){
+  return {
+    v:1,name:"Explorer",coins:100,gems:0,xp:0,level:1,streak:0,lastPlayed:"",lastLogin:"",
+    dailyDay:0,dailyClaim:"",dailyQuestionDate:"",dailyQuestionClaimed:false,
+    answered:0,correct:0,perfectRounds:0,rounds:0,survivalBest:0,blitzBest:0,
+    categoryWins:{},mistakes:[],favorites:[],badges:[],titles:["Rookie Scholar"],
+    selectedTitle:"Rookie Scholar",equippedFrame:"default",equippedTheme:"default",
+    inventory:["Default Frame"],owned:["Default Frame"],
+    consumables:{hints:1,fifties:1,shields:0},
+    dailyQuests:{date:"",correct:0,perfect:0,survival:0,claimed:{}},
+    lockedCategory:"",
+    premium:{active:false,renew:false,until:null},googleConnected:false,
+    treasures:1,loginBonusDay:"",questionSeen:[],
+    settings:{music:true,sound:true,musicVolume:45,soundVolume:65,lowFx:false,reminder:false,language:"en",graphics:"high"},
+    dailyRewardDate:"",history:[],spinCount:0
+  };
+}
+
+let S=load();
+function load(){
+  try{
+    let x=JSON.parse(localStorage.getItem(KEY));
+    if(x&&x.v===1){
+      let base=fresh();
+      let merged=Object.assign(base,x);
+      merged.consumables=Object.assign(base.consumables,x.consumables||{});
+      merged.dailyQuests=Object.assign(base.dailyQuests,x.dailyQuests||{});
+      merged.settings=Object.assign(base.settings,x.settings||{});
+      return merged;
+    }
+    return fresh();
+  }catch(e){return fresh()}
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Device storage is full. Export a backup.")}renderTop()}
+function today(){return new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Karachi"})}
+function toast(t){let el=document.getElementById("toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),2300)}
+
+function ensureDailyQuests(){
+  let t=today();
+  if(S.dailyQuests.date!==t){
+    S.dailyQuests={date:t,correct:0,perfect:0,survival:0,claimed:{}};
+    save();
+  }
+}
+
+let currentScreen="home";
+function nav(name){
+  stopTimer();stopBlitzTimer();
+  document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
+  let el=document.getElementById("screen-"+name);
+  if(!el){name="home";el=document.getElementById("screen-home")}
+  currentScreen=name;
+  el.classList.add("active");
+  document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.nav===name));
+  if(name==="home")renderHome();
+  if(name==="profile")renderProfile();
+  if(name==="leaderboard")renderLeaderboard();
+  if(name==="achievements")renderAchievements();
+  if(name==="streak")renderStreak();
+  if(name==="shop")renderShop();
+  if(name==="mistakes")renderMistakes();
+  if(name==="map")renderMap();
+  if(name==="favorites")renderFavorites();
+  if(name==="challenges")renderChallenges();
+  if(name==="settings")renderSettings();
+  updateMusicContext();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderTop(){
+  document.getElementById("topCoins").textContent=S.coins;
+  document.getElementById("topGems").textContent=S.gems;
+  document.body.classList.toggle("theme-royal",S.equippedTheme==="Royal Purple Theme");
+  let qb=document.getElementById("quickMusicBtn");
+  if(qb)qb.textContent=S.settings.music?"🎵":"🔇";
+}
+
+function accuracy(){return S.answered?Math.round(S.correct/S.answered*100):0}
+
+function renderHome(){
+  ensureDailyQuests();
+  renderTop();
+  document.getElementById("homePlayerName").textContent=S.name||"Explorer";
+  document.getElementById("homeLevel").textContent=S.level;
+  document.getElementById("statLevel").textContent=S.level;
+  let xpMod=S.xp%200;
+  document.getElementById("homeXpLabel").textContent=xpMod+" / 200 XP";
+  document.getElementById("homeXpBar").style.width=(xpMod/2)+"%";
+  document.getElementById("homeStreak").textContent=S.streak;
+  document.getElementById("sideStreak").textContent=S.streak;
+  document.getElementById("homeBadges").textContent=S.badges.length;
+  document.getElementById("homeAccuracy").textContent=accuracy()+"%";
+
+  let isBoss=S.level%10===0;
+  document.getElementById("levelGoalText").innerHTML=isBoss
+    ? "<b style='color:#ffd86b'>⚔️ BOSS LEVEL! 15s timer · 2x Rewards</b>"
+    : "Answer all 10 questions to clear this level";
+
+  let ring=document.getElementById("homeAvatarRing");
+  ring.className="avatar-ring"+(S.equippedFrame==="Bronze Frame"?" frame-bronze":S.equippedFrame==="Violet Frame"?" frame-violet":S.equippedFrame==="Golden Title"?" frame-royal":"");
+
+  const quests=[
+    {id:"q1",label:"Answer 10 questions correctly",cur:S.dailyQuests.correct,target:10,reward:30},
+    {id:"q2",label:"Clear 1 perfect level (5/5)",cur:S.dailyQuests.perfect,target:1,reward:50},
+    {id:"q3",label:"Reach 5 streak in Survival",cur:S.dailyQuests.survival,target:5,reward:40}
+  ];
+  document.getElementById("dailyQuestsBox").innerHTML=quests.map(q=>{
+    let done=q.cur>=q.target,claimed=!!S.dailyQuests.claimed[q.id];
+    let prog=Math.min(q.cur,q.target)+"/"+q.target;
+    return `<div class="row" style="background:#1c0d3b;border:1px solid #633ba8;border-radius:11px;padding:6px 9px;font-size:12px">
+      <span>${done?"✅":"🔸"} ${q.label} <b style="color:var(--gold)">(${prog})</b></span>
+      ${claimed?'<span class="muted">Claimed</span>':done?`<button class="btn small gold" style="padding:4px 8px;font-size:11px" onclick="claimDailyQuest('${q.id}',${q.reward})">+${q.reward} 🪙</button>`:`<span class="muted">+${q.reward} 🪙</span>`}
+    </div>`;
+  }).join("");
+}
+
+function claimDailyQuest(id,reward){
+  if(S.dailyQuests.claimed[id])return;
+  S.dailyQuests.claimed[id]=true;
+  S.coins+=reward;
+  save();renderHome();
+  toast("Quest reward claimed: +"+reward+" coins!");
+  sfx("win");
+}
+
+function openModal(html){document.getElementById("modalContent").innerHTML=html;document.getElementById("modalBack").classList.add("show")}
+function closeModal(){document.getElementById("modalBack").classList.remove("show")}
+
+/* Spin Screen */
+function openSpin(){nav("spin");spinFirst()}
+let reelResults=[],spinning=false;
+function spinFirst(){if(spinning)return;spinAnimation(false)}
+function spinAgain(){
+  if(spinning)return;
+  let cost=S.premium.active?10:20;
+  if(S.coins<cost){toast("You need "+cost+" coins to spin again.");return}
+  S.coins-=cost;save();spinAnimation(true);
+}
+function setReelVisual(el,cat){
+  let pair=CAT_ICONS[cat]||["🎯","✨"];
+  el.innerHTML=`<span class="reel-top-ico">${pair[0]}</span><span class="reel-txt">${esc(cat)}</span><span class="reel-bot-ico">${pair[1]}</span>`;
+}
+function spinAnimation(paid){
+  spinning=true;reelResults=[];
+  let spinCost=S.premium.active?10:20;
+  document.getElementById("spinAgainBtn").innerHTML=`Spin Again 🪙 ${spinCost}`;
+  document.getElementById("spinHint").textContent="Spinning the Royal Reels…";
+  document.getElementById("spinAgainBtn").disabled=true;
+  let els=[0,1,2].map(i=>document.getElementById("reel"+i));
+  els.forEach(e=>e.classList.add("spinning"));
+
+  let pool=[...CATEGORIES].sort(()=>Math.random()-.5);
+  let final=pool.slice(0,3);
+  if(S.lockedCategory && CATEGORIES.includes(S.lockedCategory)){
+    final[0]=S.lockedCategory;
+    let rest=pool.filter(c=>c!==S.lockedCategory);
+    final[1]=rest[0];final[2]=rest[1];
+    S.lockedCategory="";save();
+  }
+
+  let ticks=0;
+  let interval=setInterval(()=>{
+    els.forEach((e)=>setReelVisual(e,CATEGORIES[Math.floor(Math.random()*CATEGORIES.length)]));
+    ticks++;
+    if(ticks>=12){
+      clearInterval(interval);
+      [0,1,2].forEach(i=>setTimeout(()=>{
+        setReelVisual(els[i],final[i]);
+        els[i].classList.remove("spinning");
+        reelResults[i]=final[i];
+        if(i===2){
+          spinning=false;S.spinCount++;save();renderSpinChoices();
+          document.getElementById("spinHint").textContent=paid?"Tap a category to play!":"Free Spin • Tap any reel to play!";
+          document.getElementById("spinAgainBtn").disabled=false;
+          sfx("stop");
+        }
+      },360*i));
+    }
+  },75);
+  sfx("spin");
+}
+function renderSpinChoices(){
+  document.getElementById("spinCategories").innerHTML=reelResults.map((c,i)=>{
+    let pair=CAT_ICONS[c]||["🎯","✨"];
+    return `<button class="category" onclick="chooseCategory(${i})"><span style="color:var(--gold)">${pair[0]} REEL ${i+1}</span><br>${esc(c)}<div class="muted">Tap to play →</div></button>`;
+  }).join("");
+}
+function openLockCategoryModal(){
+  openModal(`<h2>🔒 Lock Favorite Category</h2>
+    <p>Guarantee your chosen topic appears on Reel 1 for your next spin! Cost: <b>25 🪙</b></p>
+    <select id="lockCatSelect" class="field">${CATEGORIES.map(c=>`<option value="${escAttr(c)}">${esc(c)}</option>`).join("")}</select>
+    <button class="btn gold full" onclick="confirmLockCategory()">Lock for 25 Coins</button>`);
+}
+function confirmLockCategory(){
+  if(S.coins<25){toast("Need 25 coins to lock a category.");return}
+  S.coins-=25;
+  S.lockedCategory=document.getElementById("lockCatSelect").value;
+  save();closeModal();
+  toast("Locked "+S.lockedCategory+" for next spin!");
+}
+
+/* Main Level Quiz Gameplay */
+let round=null,timer=null;
+function chooseCategory(i){if(!reelResults[i])return;startRound(reelResults[i],false)}
+function shuffle(a){return a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])}
+function questionPool(cat){return (BANK[cat]||BANK["General Knowledge"]).map((q,i)=>({id:cat+"-"+i,cat,q:q[0],correct:q[1],opts:shuffle([q[1],...q[2]]),hint:q[3]}))}
+
+function pickFreshQuestions(cat,count){
+  let all=questionPool(cat);
+  let unseen=all.filter(q=>!S.questionSeen.includes(q.id));
+  let chosen=[];
+  if(unseen.length>=count){
+    chosen=shuffle(unseen).slice(0,count);
+  }else{
+    chosen=[...shuffle(unseen)];
+    let catIds=all.map(q=>q.id);
+    S.questionSeen=S.questionSeen.filter(id=>!catIds.includes(id));
+    let remaining=shuffle(all.filter(q=>!chosen.some(c=>c.id===q.id)));
+    chosen=chosen.concat(remaining.slice(0,count-chosen.length));
+  }
+  chosen.forEach(q=>{if(!S.questionSeen.includes(q.id))S.questionSeen.push(q.id)});
+  save();
+  return chosen;
+}
+
+function startRound(cat,boss){
+  boss=!!boss||S.level%10===0;
+  let maxTime=boss?15:25;
+  let totalQ=10;
+  round={cat,boss,questions:pickFreshQuestions(cat,totalQ),total:totalQ,index:0,score:0,combo:0,results:[],time:maxTime,maxTime,locked:false,mode:"level"};
+  nav("quiz");showQuestion();
+}
+
+function showQuestion(){
+  if(!round)return;
+  stopTimer();
+  let q=round.questions[round.index];
+  round.locked=false;
+  round.time=round.maxTime;
+  document.getElementById("favoriteQuestionBtn").textContent=S.favorites.some(x=>x.id===q.id)?"★ Saved":"☆ Save";
+  document.getElementById("quizCategory").textContent=round.cat+(round.boss?" ⚔️ BOSS":"");
+  document.getElementById("quizLevel").textContent="LEVEL "+S.level;
+  document.getElementById("quizCount").textContent=(round.index+1)+" / "+round.total;
+  document.getElementById("quizScore").textContent=round.score+" correct";
+  document.getElementById("quizComboBadge").textContent=round.combo>=2?`🔥 ${round.combo}x Combo`:"";
+  document.getElementById("questionText").textContent=q.q;
+  document.getElementById("answerFeedback").textContent="";
+  document.getElementById("costHint").textContent=S.consumables.hints>0?`Free (${S.consumables.hints})`:"🪙 10";
+  document.getElementById("costFifty").textContent=S.consumables.fifties>0?`Free (${S.consumables.fifties})`:"🪙 15";
+  document.getElementById("questionDots").innerHTML=Array.from({length:round.total},(_,i)=>`<i class="dot ${i<round.index?(round.results[i]?"done":"miss"):""}"></i>`).join("");
+  document.getElementById("answerOptions").innerHTML=q.opts.map((a,i)=>`<button class="answer" data-answer="${i}" onclick="chooseAnswer(${i})">${esc(a)}</button>`).join("");
+  document.getElementById("timerBar").style.width="100%";
+  document.getElementById("timerText").textContent=round.maxTime+"s";
+  startTimer();
+}
+
+function startTimer(){
+  timer=setInterval(()=>{
+    if(!round||round.locked)return;
+    round.time-=.2;
+    document.getElementById("timerBar").style.width=Math.max(0,round.time/round.maxTime*100)+"%";
+    document.getElementById("timerText").textContent=Math.max(0,Math.ceil(round.time))+"s";
+    if(round.time<=5 && Math.abs((round.time%1)-.8)<.15)sfx("tick");
+    if(round.time<=0)chooseAnswer(-1,true);
+  },200);
+}
+function stopTimer(){if(timer){clearInterval(timer);timer=null}}
+
+function chooseAnswer(i,timeout=false){
+  if(!round||round.locked)return;
+  round.locked=true;stopTimer();
+  let q=round.questions[round.index],ok=i>=0&&q.opts[i]===q.correct;
+  S.answered++;
+  if(ok){
+    round.score++;round.combo++;S.correct++;
+    S.dailyQuests.correct++;
+    let fastBonus=(round.maxTime-round.time)<=5?5:0;
+    let xpGain=round.combo>=3?20:10;
+    S.coins+=(10+fastBonus);S.xp+=xpGain;
+    sfx("correct");
+    document.getElementById("answerFeedback").textContent=`Correct! +${10+fastBonus} 🪙${fastBonus?" (⚡Speed!)":""} · +${xpGain} XP`;
+  }else{
+    round.combo=0;
+    S.mistakes.unshift({q:q.q,a:q.correct,cat:q.cat});
+    S.mistakes=S.mistakes.slice(0,100);
+    sfx("wrong");
+    document.getElementById("answerFeedback").textContent=timeout?"Time's up! Answer: "+q.correct:"Wrong! Answer: "+q.correct;
+  }
+  round.results.push(ok);
+  document.querySelectorAll(".answer").forEach((b,k)=>{
+    b.disabled=true;
+    if(q.opts[k]===q.correct){b.classList.add("correct");b.innerHTML="✅ "+b.textContent}
+    else if(k===i){b.classList.add("wrong");b.innerHTML="❌ "+b.textContent}
+    else b.classList.add("dimmed");
+  });
+  document.getElementById("quizScore").textContent=round.score+" correct";
+  save();
+  setTimeout(()=>{
+    if(!round)return;
+    if(round.index<round.total-1){round.index++;showQuestion()}
+    else finishRound();
+  },900);
+}
+
+function useHint(type){
+  if(!round||round.locked)return;
+  let usedFree=false;
+  if(type==="hint" && S.consumables.hints>0){S.consumables.hints--;usedFree=true}
+  else if(type==="fifty" && S.consumables.fifties>0){S.consumables.fifties--;usedFree=true}
+
+  if(!usedFree){
+    let cost=type==="hint"?10:type==="fifty"?15:type==="time"?20:25;
+    if(S.premium.active)cost=0;
+    if(S.coins<cost){toast("Not enough coins. Need "+cost+".");return}
+    S.coins-=cost;
+  }
+  save();
+  let q=round.questions[round.index];
+  if(type==="time"){
+    round.time=Math.min(round.maxTime+10,round.time+10);
+    document.getElementById("timerText").textContent=Math.ceil(round.time)+"s";
+    toast("+10 seconds added!");
+  }else if(type==="hint"){
+    document.getElementById("answerFeedback").textContent="💡 "+q.hint;
+    document.getElementById("costHint").textContent=S.consumables.hints>0?`Free (${S.consumables.hints})`:"🪙 10";
+  }else if(type==="fifty"){
+    let wrong=[...document.querySelectorAll(".answer")].filter((b,i)=>q.opts[i]!==q.correct);
+    shuffle(wrong).slice(0,2).forEach(b=>{b.disabled=true;b.classList.add("dimmed")});
+    document.getElementById("costFifty").textContent=S.consumables.fifties>0?`Free (${S.consumables.fifties})`:"🪙 15";
+    toast("Two wrong answers removed!");
+  }else if(type==="skip"){
+    round.results.push(false);S.answered++;
+    S.mistakes.unshift({q:q.q,a:q.correct,cat:q.cat});
+    round.locked=true;stopTimer();
+    setTimeout(()=>{if(round.index<round.total-1){round.index++;showQuestion()}else finishRound()},400);
+    toast("Question skipped");
+  }
+  sfx("click");
+}
+
+function finishRound(){
+  stopTimer();if(!round)return;
+  let r=round;S.rounds++;
+  let passed=r.score===r.total;
+  let mult=r.boss?2:1;
+  let earned=passed?(100*mult):0;
+  let xpEarned=passed?(100*mult):0;
+  let gemBonus=0;
+
+  if(passed){
+    S.perfectRounds++;S.dailyQuests.perfect++;
+    S.level++;S.xp+=xpEarned;S.coins+=earned;
+    S.categoryWins[r.cat]=(S.categoryWins[r.cat]||0)+1;
+    S.history.unshift({cat:r.cat,score:r.score,date:today()});
+    S.history=S.history.slice(0,30);
+    if(r.boss || Math.random()<.35){S.treasures++;S.coins+=20;earned+=20}
+    if(r.boss){S.gems+=2;gemBonus=2}
+    updateStreak();
+    sfx("win");
+  }else{
+    S.history.unshift({cat:r.cat,score:r.score,date:today()});
+    S.history=S.history.slice(0,30);
+  }
+  round=null;updateBadges();save();
+
+  document.getElementById("resultEmoji").textContent=passed?"👑":"📘";
+  document.getElementById("resultTitle").textContent=passed?(r.boss?"BOSS DEFEATED!":"Level Cleared!"):"Keep Learning";
+  document.getElementById("resultMessage").textContent=passed?"You answered all "+r.total+" questions correctly!":"A level requires "+r.total+" out of "+r.total+" correct. Review your mistakes and try again.";
+  document.getElementById("resultPercent").textContent=Math.round((r.score/r.total)*100)+"%";
+  document.getElementById("resultScore").textContent=r.score+" / "+r.total+" correct";
+  document.getElementById("resultCoins").textContent="+"+earned+(gemBonus?` & +${gemBonus}💎`:"");
+  document.getElementById("resultXp").textContent="+"+xpEarned;
+  document.getElementById("resultUnlock").textContent=passed?"Next level unlocked! Treasure chests can be opened from the top 💎 bar.":"No level unlock this time. Your earned coins & XP are saved.";
+  document.getElementById("resultPrimary").textContent=passed?"Continue to Next Level":"Try Again";
+  nav("result");renderHome();
+}
+function resultContinue(){openSpin()}
+function confirmLeaveQuiz(){openModal("<h2>Pause / Exit Quiz?</h2><p>Your current round will not count as a cleared level.</p><div class='btnrow'><button class='btn' onclick='closeModal()'>Resume</button><button class='btn danger' onclick='round=null;stopTimer();closeModal();nav(\"home\")'>Exit</button></div>")}
+
+/* Streak & Daily Rewards */
+function updateStreak(){
+  let t=today();if(S.lastPlayed===t)return;
+  let y=new Date(Date.now()-86400000).toLocaleDateString("en-CA",{timeZone:"Asia/Karachi"});
+  if(S.lastPlayed===y){S.streak++}
+  else if(S.streak>0 && S.consumables.shields>0){
+    S.consumables.shields--;
+    toast("🛡️ Streak Shield saved your "+S.streak+"-day streak!");
+  }else{S.streak=1}
+  S.lastPlayed=t;
+}
+function claimLoginBonus(){let t=today();if(S.loginBonusDay===t){toast("Daily login bonus already claimed.");return}S.loginBonusDay=t;S.coins+=20;S.xp+=5;save();toast("Daily login bonus: +20 coins, +5 XP");renderHome()}
+function getDailyRewardDay(){if(!S.dailyRewardDate)return 0;let prev=new Date(S.dailyRewardDate+"T12:00:00");let now=new Date(today()+"T12:00:00");let diff=Math.floor((now-prev)/86400000);if(diff===1)return (S.dailyDay%7)+1;if(diff===0)return S.dailyDay||1;return 1}
+function renderStreak(){document.getElementById("streakTotal").textContent=S.streak+" days";document.getElementById("streakHeadline").textContent=S.streak?S.streak+" day streak — keep it going!":"Start your streak today";let day=getDailyRewardDay();document.getElementById("dailyTrack").innerHTML=DAILY.map((v,i)=>`<div class="item" style="${i+1===day?"border-color:var(--gold)":""}"><b>Day ${i+1}</b><h3 style="color:var(--gold)">🪙 ${v}</h3><small class="muted">${i+1<S.dailyDay?"Claimed":i+1===day?"Available":"Locked"}</small></div>`).join("")}
+function openDailyReward(){let t=today();if(S.dailyRewardDate===t){toast("Today's reward is already claimed.");return}let day=getDailyRewardDay()||1;openModal(`<h2>🎁 Day ${day} Daily Gift</h2><p>Claim ${DAILY[day-1]} coins for free!</p><button class="btn gold full" onclick="collectDailyReward(${day})">Claim ${DAILY[day-1]} Coins</button>`)}
+function collectDailyReward(day){S.coins+=DAILY[day-1];if(day===7)S.gems+=3;S.dailyDay=day;S.dailyRewardDate=today();save();closeModal();toast("Daily gift claimed: +"+DAILY[day-1]+" coins"+(day===7?" & +3💎":""));renderStreak();renderHome()}
+
+/* Treasure Vault & Gems */
+function openTreasureVault(){
+  openModal(`<h2>💎 Royal Treasure Vault</h2>
+    <p>Unopened Treasure Chests: <b>${S.treasures}</b> · Gems: <b>${S.gems} 💎</b></p>
+    <div class="note" style="margin-bottom:12px">Earn chests by clearing levels and defeating Bosses! Open a chest for Coins, Gems, or Free Power-Ups.</div>
+    <button class="btn gold full" ${S.treasures<=0?"disabled":""} onclick="openChest()">🎁 Open Treasure Chest (${S.treasures})</button>
+    <button class="btn primary full" style="margin-top:8px" ${S.gems<3?"disabled":""} onclick="spendGemsForChest()">Buy & Open Chest (3 💎)</button>`);
+}
+function openChest(){if(S.treasures<=0)return;S.treasures--;grantChestLoot()}
+function spendGemsForChest(){if(S.gems<3)return;S.gems-=3;grantChestLoot()}
+function grantChestLoot(){
+  let roll=Math.random(),msg="";
+  if(roll<.4){S.coins+=75;msg="🪙 +75 Gold Coins!"}
+  else if(roll<.7){S.gems+=2;msg="💎 +2 Royal Gems!"}
+  else{S.consumables.hints+=2;S.consumables.fifties+=1;msg="💡 +2 Free Hints & 🔄 +1 Free 50-50!"}
+  save();renderHome();sfx("win");
+  openModal(`<h2>🎉 Treasure Opened!</h2><p style="font-size:18px;color:var(--gold);font-weight:900">${msg}</p><button class="btn gold full" onclick="openTreasureVault()">Awesome!</button>`);
+}
+
+/* Badges, Titles, Leaderboard, Profile */
+function updateBadges(){BADGES.forEach(([e,n,f])=>{if(f(S)&&!S.badges.includes(n))S.badges.push(n)});TITLES.forEach(([n,f])=>{if(f(S)&&!S.titles.includes(n))S.titles.push(n)})}
+function renderAchievements(){updateBadges();save();document.getElementById("badgeCount").textContent=S.badges.length+" earned";document.getElementById("badgeGrid").innerHTML=BADGES.map(([e,n,f])=>`<div class="badge-card ${f(S)?"":"locked"}"><div class="emoji">${e}</div><b>${n}</b><div class="muted">${f(S)?"Unlocked":"Locked"}</div></div>`).join("");document.getElementById("titleList").innerHTML=S.titles.map(n=>`<button class="btn small ${S.selectedTitle===n?"gold":""}" onclick="selectTitle('${escAttr(n)}')">${esc(n)}</button>`).join("")}
+function selectTitle(n){if(!S.titles.includes(n))return;S.selectedTitle=n;save();renderAchievements();toast("Title equipped: "+n)}
+function renderLeaderboard(){let rows=[{n:S.name,score:S.xp,level:S.level,me:true},...S.history.slice(0,5).map((h,i)=>({n:"Run "+(i+1)+" ("+h.cat+")",score:h.score*20,level:"—"}))].sort((a,b)=>b.score-a.score);document.getElementById("leaderRows").innerHTML=rows.map((r,i)=>`<div class="row" style="padding:11px 2px;border-bottom:1px solid #604778"><b>${i+1}. ${esc(r.n)} ${r.me?"(You)":""}</b><span class="muted">${r.score} XP · Lv ${r.level}</span></div>`).join("")}
+function renderProfile(){document.getElementById("playerName").value=S.name;document.getElementById("profileLevel").textContent="LEVEL "+S.level;document.getElementById("profileXp").textContent=S.xp;document.getElementById("profileCoins").textContent=S.coins;document.getElementById("profileStreak").textContent=S.streak;document.getElementById("profileAccuracy").textContent=accuracy()+"%";document.getElementById("googleStatus").textContent=S.googleConnected?"Google account linked.":"Not connected — local device save is active.";document.getElementById("profileShowcase").innerHTML=[["🏅",S.badges.length+" badges"],["🎖️",S.selectedTitle],["💎",S.treasures+" chests"],["🖼️",S.equippedFrame]].map(x=>`<div class="item"><b>${x[0]} ${esc(x[1])}</b></div>`).join("")}
+function saveProfile(){let n=document.getElementById("playerName").value.trim().slice(0,18);if(n)S.name=n;save();toast("Profile saved on this device.");renderProfile();renderHome()}
+function googleBackupInfo(){openModal("<h2>☁️ Google Progress Backup</h2><p>Google sign-in is optional. You can keep playing offline without an account. Use Settings → Export Progress Backup to save a file anytime.</p><button class='btn primary full' style='margin-top:12px' onclick='closeModal()'>Got it</button>")}
+
+/* Functional Coin Shop */
+function renderShop(){
+  document.getElementById("shopCoins").textContent=S.coins;
+  document.getElementById("invHints").textContent=S.consumables.hints;
+  document.getElementById("invFifties").textContent=S.consumables.fifties;
+  document.getElementById("invShields").textContent=S.consumables.shields;
+  document.getElementById("premiumState").textContent=S.premium.active?"Premium active.":"Free plan active.";
+  document.getElementById("coinShop").innerHTML=SHOP.map(([n,t,c])=>{
+    let owned=S.owned.includes(n) && (t==="frame"||t==="theme"||t==="title");
+    let equipped=(t==="frame"&&S.equippedFrame===n)||(t==="theme"&&S.equippedTheme===n)||(t==="title"&&S.selectedTitle===n);
+    let label=equipped?"Equipped ✓":owned?"Equip":"🪙 "+c;
+    return `<div class="item"><h3>${esc(n)}</h3><p>${t==="frame"?"Avatar border":t==="theme"?"Royal UI theme":t==="title"?"Profile title":"Instant item"}</p><button class="btn small full ${equipped?"gold":""}" onclick="buyItem('${escAttr(n)}','${t}',${c})">${label}</button></div>`;
+  }).join("");
+}
+function buyItem(n,t,c){
+  if(S.owned.includes(n) && (t==="frame"||t==="theme"||t==="title")){
+    if(t==="frame")S.equippedFrame=n;
+    if(t==="theme")S.equippedTheme=n;
+    if(t==="title"){if(!S.titles.includes(n))S.titles.push(n);S.selectedTitle=n}
+    save();renderShop();renderHome();toast("Equipped "+n+"!");return;
+  }
+  if(S.coins<c){toast("Not enough coins.");return}
+  S.coins-=c;
+  if(t==="frame"||t==="theme"||t==="title"){
+    S.owned.push(n);S.inventory.push(n);
+    if(t==="frame")S.equippedFrame=n;
+    if(t==="theme")S.equippedTheme=n;
+    if(t==="title"){S.titles.push(n);S.selectedTitle=n}
+    toast(n+" unlocked & equipped!");
+  }else if(t==="hints"){S.consumables.hints+=3;toast("+3 Free Hints added!")}
+  else if(t==="fifty"){S.consumables.fifties+=3;toast("+3 Free 50-50s added!")}
+  else if(t==="shield"){S.consumables.shields+=1;toast("+1 Streak Shield added!")}
+  else if(t==="chest"){S.treasures+=1;toast("+1 Treasure Chest added to Vault!")}
+  save();renderShop();renderHome();sfx("click");
+}
+function premiumInfo(){openModal("<h2>👑 TILE QUIZ PREMIUM</h2><p>Includes royal profile frames, exclusive titles, extra hints and 50:50, streak protection, reduced spin cost (10 coins), and special badges.</p><div class='note'>Offline Demo Mode: Billing requires server verification when published.</div><button class='btn primary full' style='margin-top:12px' onclick='closeModal()'>Understood</button>")}
+
+/* Mistakes, Map, Favorites, Category Mastery, Daily Q */
+function renderMistakes(){document.getElementById("mistakeCount").textContent=S.mistakes.length;document.getElementById("mistakeList").innerHTML=S.mistakes.length?S.mistakes.slice(0,40).map((m,i)=>`<div class="item" style="margin-bottom:8px"><b>${esc(m.q)}</b><p>Correct answer: ${esc(m.a)} · ${esc(m.cat)}</p><button class="btn small" onclick="practiceMistake(${i})">Review</button></div>`).join(""):"<div class='note'>No mistakes saved yet. Incorrect answers will appear here for revision.</div>"}
+function practiceMistake(i){let m=S.mistakes[i];if(!m)return;openModal(`<h2>📕 Review</h2><p>${esc(m.q)}</p><div class="note">Correct answer: <b>${esc(m.a)}</b></div><button class="btn primary full" style="margin-top:12px" onclick="closeModal()">Got it</button>`)}
+function renderMap(){document.getElementById("worldRegions").innerHTML=REGIONS.map(([n,l])=>`<div class="item"><h3>${l<=S.level?"🗺️":"🔒"} ${n}</h3><p>Unlock at Level ${l}</p><b>${l<=S.level?"Unlocked":"Locked"}</b></div>`).join("")}
+function renderFavorites(){document.getElementById("favoriteList").innerHTML=S.favorites.length?S.favorites.map(q=>`<div class="item" style="margin-bottom:8px"><b>${esc(q.q)}</b><p>${esc(q.cat)} · Answer: ${esc(q.a)}</p><button class="btn small danger" onclick="removeFavorite('${escAttr(q.id)}')">Remove</button></div>`).join(""):"<div class='note'>Save useful questions with the ☆ button during a quiz. Your favorites appear here.</div>"}
+function removeFavorite(id){S.favorites=S.favorites.filter(x=>x.id!==id);save();renderFavorites()}
+function renderChallenges(){
+  document.getElementById("challengeList").innerHTML=CATEGORIES.map(c=>{
+    let w=S.categoryWins[c]||0;
+    let stars=w>=5?"⭐⭐⭐":w>=3?"⭐⭐☆":w>=1?"⭐☆☆":"☆☆☆";
+    return `<div class="item"><h3>${esc(c)}</h3><div style="font-size:13px;margin:2px 0">${stars}</div><p>${w} perfect clears</p><button class="btn small full" onclick="startRound('${escAttr(c)}',false)">Play Topic</button></div>`;
+  }).join("");
+}
+
+function questionOfDay(){
+  nav("dailyq");
+  let d=new Date(today()).getDate();
+  let cat=CATEGORIES[d%CATEGORIES.length],q=questionPool(cat)[d%10];
+  document.getElementById("dailyDate").textContent="DAILY CHALLENGE · "+today();
+  document.getElementById("dailyQuestion").textContent=q.q;
+  document.getElementById("dailyFeedback").textContent="One attempt per day · reward: 15 coins";
+  document.getElementById("dailyAnswers").innerHTML=q.opts.map(a=>`<button class="answer" onclick="answerDaily('${escAttr(q.id)}','${escAttr(a)}','${escAttr(q.correct)}','${escAttr(cat)}')">${esc(a)}</button>`).join("");
+}
+function answerDaily(id,chosen,correct,cat){
+  if(S.dailyQuestionDate===today()){toast("Today's question already answered.");return}
+  let btns=[...document.querySelectorAll("#dailyAnswers button")];
+  let ok=chosen===correct;
+  btns.forEach(b=>{
+    b.disabled=true;
+    let txt=b.textContent.trim();
+    if(txt===correct){b.classList.add("correct");b.innerHTML="✅ "+txt}
+    else if(txt===chosen&&!ok){b.classList.add("wrong");b.innerHTML="❌ "+txt}
+    else b.classList.add("dimmed");
+  });
+  if(ok){S.coins+=15;S.xp+=10;S.correct++;sfx("correct");document.getElementById("dailyFeedback").textContent="Correct! +15 coins and +10 XP."}
+  else{sfx("wrong");document.getElementById("dailyFeedback").textContent="Correct answer: "+correct}
+  S.answered++;S.dailyQuestionDate=today();S.dailyQuestionClaimed=ok;save();updateBadges();
+}
+
+/* Survival Mode */
+function startSurvival(){nav("survival");document.getElementById("survivalBest").textContent=S.survivalBest;document.getElementById("survivalQuestion").textContent="Ready for an endless quiz?";document.getElementById("survivalAnswers").innerHTML="";document.getElementById("survivalInfo").textContent="One wrong answer ends the run.";document.getElementById("survivalStart").classList.remove("hidden")}
+let survival={active:false,score:0,q:null};
+function beginSurvival(){survival={active:true,score:0,q:null};nextSurvival();document.getElementById("survivalStart").classList.add("hidden")}
+function nextSurvival(){let cat=CATEGORIES[Math.floor(Math.random()*CATEGORIES.length)],q=shuffle(questionPool(cat))[0];survival.q=q;document.getElementById("survivalQuestion").textContent=q.q;document.getElementById("survivalAnswers").innerHTML=q.opts.map((a,i)=>`<button class="answer" onclick="answerSurvival(${i})">${esc(a)}</button>`).join("");document.getElementById("survivalInfo").textContent="Score: "+survival.score+" · "+cat}
+function answerSurvival(i){
+  if(!survival.active)return;
+  let q=survival.q,ok=q.opts[i]===q.correct;
+  let btns=[...document.querySelectorAll("#survivalAnswers button")];
+  btns.forEach((b,k)=>{
+    b.disabled=true;
+    if(q.opts[k]===q.correct){b.classList.add("correct");b.innerHTML="✅ "+b.textContent}
+    else if(k===i){b.classList.add("wrong");b.innerHTML="❌ "+b.textContent}
+    else b.classList.add("dimmed");
+  });
+  if(ok){
+    survival.score++;S.coins+=2;S.xp+=2;S.dailyQuests.survival=Math.max(S.dailyQuests.survival,survival.score);sfx("correct");save();
+    setTimeout(()=>{if(survival.active)nextSurvival()},750);
+  }else{
+    survival.active=false;S.survivalBest=Math.max(S.survivalBest,survival.score);sfx("wrong");updateBadges();save();
+    setTimeout(()=>{
+      document.getElementById("survivalQuestion").textContent="Run finished";
+      document.getElementById("survivalAnswers").innerHTML="";
+      document.getElementById("survivalInfo").textContent="Final score: "+survival.score+" · Best: "+S.survivalBest;
+      document.getElementById("survivalStart").classList.remove("hidden");
+      document.getElementById("survivalStart").textContent="Play Again";
+    },1000);
+  }
+}
+
+/* 60s Time Blitz Mode */
+let blitz={active:false,score:0,time:60,timer:null,q:null};
+function stopBlitzTimer(){if(blitz.timer){clearInterval(blitz.timer);blitz.timer=null}}
+function startBlitz(){
+  nav("blitz");
+  document.getElementById("blitzBest").textContent=S.blitzBest||0;
+  document.getElementById("blitzClock").textContent="60s";
+  document.getElementById("blitzBar").style.width="100%";
+  document.getElementById("blitzScore").textContent="0";
+  document.getElementById("blitzQuestion").textContent="Answer as many questions as possible in 60 seconds!";
+  document.getElementById("blitzAnswers").innerHTML="";
+  document.getElementById("blitzStartBtn").classList.remove("hidden");
+}
+function beginBlitz(){
+  blitz={active:true,score:0,time:60,timer:null,q:null};
+  document.getElementById("blitzStartBtn").classList.add("hidden");
+  document.getElementById("blitzScore").textContent="0";
+  nextBlitzQ();
+  blitz.timer=setInterval(()=>{
+    blitz.time-=.25;
+    document.getElementById("blitzClock").textContent=Math.max(0,Math.ceil(blitz.time))+"s";
+    document.getElementById("blitzBar").style.width=Math.max(0,Math.min(100,blitz.time/60*100))+"%";
+    if(blitz.time<=0)endBlitz();
+  },250);
+}
+function nextBlitzQ(){
+  let cat=CATEGORIES[Math.floor(Math.random()*CATEGORIES.length)];
+  let q=shuffle(questionPool(cat))[0];
+  blitz.q=q;
+  document.getElementById("blitzQuestion").textContent=q.q;
+  document.getElementById("blitzAnswers").innerHTML=q.opts.map((a,i)=>`<button class="answer" onclick="answerBlitz(${i})">${esc(a)}</button>`).join("");
+}
+function answerBlitz(i){
+  if(!blitz.active)return;
+  let ok=blitz.q.opts[i]===blitz.q.correct;
+  let btns=[...document.querySelectorAll("#blitzAnswers button")];
+  btns.forEach((b,k)=>{
+    b.disabled=true;
+    if(blitz.q.opts[k]===blitz.q.correct){b.classList.add("correct");b.innerHTML="✅ "+b.textContent}
+    else if(k===i){b.classList.add("wrong");b.innerHTML="❌ "+b.textContent}
+    else b.classList.add("dimmed");
+  });
+  if(ok){blitz.score++;blitz.time=Math.min(60,blitz.time+2);S.coins+=3;S.xp+=3;sfx("correct")}
+  else{blitz.time=Math.max(0,blitz.time-3);sfx("wrong")}
+  document.getElementById("blitzScore").textContent=blitz.score;
+  save();
+  setTimeout(()=>{
+    if(!blitz.active)return;
+    if(blitz.time<=0)endBlitz();
+    else nextBlitzQ();
+  },450);
+}
+function endBlitz(){
+  stopBlitzTimer();blitz.active=false;
+  S.blitzBest=Math.max(S.blitzBest||0,blitz.score);
+  save();
+  document.getElementById("blitzBest").textContent=S.blitzBest;
+  document.getElementById("blitzQuestion").textContent="⚡ Time's Up! Final Score: "+blitz.score;
+  document.getElementById("blitzAnswers").innerHTML="";
+  document.getElementById("blitzStartBtn").classList.remove("hidden");
+  document.getElementById("blitzStartBtn").textContent="Play Blitz Again";
+}
+
+/* 2-Player Pass & Play Versus */
+let vs={p1:"Player 1",p2:"Player 2",turn:1,idx:0,s1:0,s2:0,qs:[]};
+function openVersusSetup(){
+  nav("versus");
+  document.getElementById("versusSetupPanel").classList.remove("hidden");
+  document.getElementById("versusGamePanel").classList.add("hidden");
+  document.getElementById("vsCategory").innerHTML=CATEGORIES.map(c=>`<option value="${escAttr(c)}">${esc(c)}</option>`).join("");
+}
+function beginVersus(){
+  let p1=document.getElementById("vsP1Name").value.trim()||"Player 1";
+  let p2=document.getElementById("vsP2Name").value.trim()||"Player 2";
+  let cat=document.getElementById("vsCategory").value;
+  vs={p1,p2,turn:1,idx:0,s1:0,s2:0,qs:shuffle(questionPool(cat)).slice(0,5)};
+  document.getElementById("versusSetupPanel").classList.add("hidden");
+  document.getElementById("versusGamePanel").classList.remove("hidden");
+  renderVsTurn();
+}
+function renderVsTurn(){
+  let name=vs.turn===1?vs.p1:vs.p2;
+  let q=vs.qs[vs.idx];
+  document.getElementById("vsTurnBadge").textContent=`${name} · Q${vs.idx+1}/5`;
+  document.getElementById("vsScoreBadge").textContent=`${vs.p1}: ${vs.s1} | ${vs.p2}: ${vs.s2}`;
+  document.getElementById("vsQuestion").textContent=q.q;
+  document.getElementById("vsAnswers").innerHTML=q.opts.map((a,i)=>`<button class="answer" onclick="answerVs(${i})">${esc(a)}</button>`).join("");
+}
+function answerVs(i){
+  let q=vs.qs[vs.idx],ok=q.opts[i]===q.correct;
+  let btns=[...document.querySelectorAll("#vsAnswers button")];
+  btns.forEach((b,k)=>{
+    b.disabled=true;
+    if(q.opts[k]===q.correct){b.classList.add("correct");b.innerHTML="✅ "+b.textContent}
+    else if(k===i){b.classList.add("wrong");b.innerHTML="❌ "+b.textContent}
+    else b.classList.add("dimmed");
+  });
+  if(ok){if(vs.turn===1)vs.s1++;else vs.s2++;sfx("correct")}
+  else sfx("wrong");
+  setTimeout(()=>{
+    if(vs.turn===1){vs.turn=2;renderVsTurn()}
+    else if(vs.idx<4){vs.turn=1;vs.idx++;renderVsTurn()}
+    else{
+      let winner=vs.s1>vs.s2?`${vs.p1} Wins! 🏆`:vs.s2>vs.s1?`${vs.p2} Wins! 🏆`:"It's a Tie! 🤝";
+      S.coins+=15;save();
+      openModal(`<h2>⚔️ Battle Finished!</h2><p style="font-size:18px;color:var(--gold);font-weight:900">${esc(winner)}</p><p>${esc(vs.p1)}: ${vs.s1}/5 · ${esc(vs.p2)}: ${vs.s2}/5<br>+15 Coins participation reward!</p><button class="btn gold full" onclick="closeModal();nav('home')">Back Home</button>`);
+    }
+  },800);
+}
+
+/* Settings, Import/Export & Tutorial */
+function openMistakes(){nav("mistakes")}
+function openTutorial(){openModal("<h2>📘 How to Play TILE QUIZ</h2><ol class='muted'><li>Tap the golden <b>PLAY</b> button to spin the 3 neon category reels.</li><li>Tap any of the three reels to select your category.</li><li>Answer 10 fresh timed questions. Score 10/10 to unlock the next level!</li><li>Answer within 5 seconds for a <b>+5 ⚡ Speed Bonus</b>, or chain 3+ answers for <b>2x XP</b>.</li><li>Complete Daily Quests, open Treasure Chests, and challenge friends in 2P Versus.</li></ol><button class='btn gold full' onclick='closeModal()'>Let's Play!</button>")}
+function renderSettings(){
+  let x=S.settings;
+  document.getElementById("musicToggle").checked=x.music;
+  document.getElementById("soundToggle").checked=x.sound;
+  document.getElementById("musicVolume").value=x.musicVolume;
+  document.getElementById("soundVolume").value=x.soundVolume;
+  document.getElementById("lowFx").checked=x.lowFx;
+  document.getElementById("reminderToggle").checked=x.reminder;
+  document.getElementById("languageSelect").value=x.language;
+  document.getElementById("graphicsSelect").value=x.graphics;
+  document.body.classList.toggle("lowfx",x.lowFx||x.graphics==="low");
+  let st=document.getElementById("musicThemeStatus");
+  if(st)st.innerHTML=`🎵 Active Music System: <b>${getMusicProfile().name}</b>`;
+}
+function toggleQuickMusic(){
+  setMusic(!S.settings.music);
+  toast(S.settings.music?`🎵 Music ON (${getMusicProfile().name})`:"🔇 Music Muted");
+}
+function setMusic(v){S.settings.music=v;save();if(v)startMusic(true);else stopMusic()}
+function setSound(v){S.settings.sound=v;save();if(v)sfx("click")}
+function setMusicVolume(v){S.settings.musicVolume=+v;save();if(audioCtx&&musicGain)musicGain.gain.value=(+v/100)*.05}
+function setSoundVolume(v){S.settings.soundVolume=+v;save()}
+function setLowFx(v){S.settings.lowFx=v;save();renderSettings()}
+function setGraphics(v){S.settings.graphics=v;save();renderSettings()}
+function setLanguage(v){S.settings.language=v;save();toast(v==="ur"?"اردو کے کچھ بنیادی لیبل منتخب کیے گئے۔":"Language set to English.")}
+async function setReminder(v){if(v&&"Notification"in window){let p=await Notification.requestPermission();if(p!=="granted"){S.settings.reminder=false;document.getElementById("reminderToggle").checked=false;toast("Notification permission was not granted.");return}}else if(v){S.settings.reminder=false;toast("This browser does not support notifications.");return}S.settings.reminder=v;save();toast(v?"Reminder permission enabled where supported.":"Reminder disabled.")}
+function exportSave(){let blob=new Blob([JSON.stringify({app:"TILE QUIZ",version:1,exportedAt:new Date().toISOString(),save:S},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="tile-quiz-progress-backup.json";a.click();URL.revokeObjectURL(a.href);toast("Backup exported. Keep it somewhere safe.")}
+function importSave(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);let z=x.save;if(x.app!=="TILE QUIZ"||!z||z.v!==1)throw Error("Invalid backup");S=Object.assign(fresh(),z);save();renderHome();toast("Progress backup imported.")}catch(err){toast("Could not import this backup file.")}e.target.value=""};r.readAsText(f)}
+function resetProgress(){openModal("<h2>Reset all progress?</h2><p>This permanently clears local coins, XP, levels, streak, achievements and settings on this device.</p><div class='btnrow'><button class='btn' onclick='closeModal()'>Cancel</button><button class='btn danger' onclick='S=fresh();save();closeModal();renderHome();nav(\"home\");toast(\"Local progress reset.\")'>Reset</button></div>")}
+function toggleFavorite(){if(!round)return;let q=round.questions[round.index],at=S.favorites.findIndex(x=>x.id===q.id);if(at>=0){S.favorites.splice(at,1);toast("Removed from favorites.")}else{S.favorites.unshift({id:q.id,q:q.q,a:q.correct,cat:q.cat});toast("Question saved to Favorites.")}save();document.getElementById("favoriteQuestionBtn").textContent=at>=0?"☆ Save":"★ Saved"}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escAttr(v){return esc(v).replace(/`/g,"&#96;")}
+
+/* Dynamic Level & System Web Audio Synthesizer */
+let audioCtx=null,musicGain=null,musicTimer=null,activeMusicKey="";
+function audio(){
+  if(!audioCtx){
+    let A=window.AudioContext||window.webkitAudioContext;
+    if(A)audioCtx=new A();
+  }
+  if(audioCtx && audioCtx.state==="suspended")audioCtx.resume();
+  return audioCtx;
+}
+function sfx(kind){
+  if(!S.settings.sound)return;
+  let a=audio();if(!a)return;
+  if(kind==="win"){
+    [523.25,659.25,783.99,1046.5].forEach((f,idx)=>{
+      let o=a.createOscillator(),g=a.createGain();
+      o.connect(g);g.connect(a.destination);
+      o.frequency.value=f;o.type="triangle";
+      let t=a.currentTime+idx*.09;
+      g.gain.setValueAtTime((S.settings.soundVolume/100)*.08,t);
+      g.gain.exponentialRampToValueAtTime(.001,t+.25);
+      o.start(t);o.stop(t+.26);
+    });
+    return;
+  }
+  let o=a.createOscillator(),g=a.createGain();
+  o.connect(g);g.connect(a.destination);
+  let freq={click:420,correct:660,wrong:180,stop:520,spin:280,tick:880}[kind]||440;
+  o.frequency.value=freq;o.type=kind==="tick"?"square":"sine";
+  g.gain.setValueAtTime((S.settings.soundVolume/100)*(kind==="tick"?.03:.07),a.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,a.currentTime+(kind==="tick"?.06:.18));
+  o.start();o.stop(a.currentTime+(kind==="tick"?.07:.19));
+}
+
+function getMusicProfile(){
+  let lvl=S.level||1;
+  let isBoss=lvl%10===0;
+  if(currentScreen==="quiz"){
+    if(isBoss)return {key:"boss",name:"Boss Battle Theme (Lv "+lvl+")",tempo:250,wave:"sawtooth",bass:true,notes:[220,233.08,261.63,293.66,329.63,293.66,261.63,233.08]};
+    if(lvl>=10)return {key:"quiz-high",name:"Royal Citadel Quiz (Lv "+lvl+")",tempo:310,wave:"triangle",bass:true,notes:[293.66,349.23,440,523.25,440,349.23,329.63,392]};
+    if(lvl>=5)return {key:"quiz-mid",name:"Crystal Caverns Quiz (Lv "+lvl+")",tempo:340,wave:"triangle",bass:true,notes:[261.63,311.13,392,466.16,392,311.13,293.66,349.23]};
+    return {key:"quiz-low",name:"Enchanted Quest Quiz (Lv "+lvl+")",tempo:370,wave:"sine",bass:false,notes:[261.63,329.63,392,493.88,392,329.63,293.66,349.23]};
+  }
+  if(currentScreen==="blitz"||currentScreen==="survival"||currentScreen==="versus"){
+    return {key:"action",name:"Arena Action Tempo",tempo:240,wave:"triangle",bass:true,notes:[329.63,392,493.88,659.25,493.88,392,349.23,440]};
+  }
+  if(currentScreen==="spin"){
+    return {key:"spin",name:"Royal Slot Arcade",tempo:280,wave:"triangle",bass:false,notes:[392,493.88,587.33,659.25,587.33,493.88,440,523.25]};
+  }
+  if(currentScreen==="result"){
+    return {key:"result",name:"Victory Fanfare Loop",tempo:350,wave:"triangle",bass:true,notes:[523.25,659.25,783.99,659.25,587.33,783.99,880,783.99]};
+  }
+  if(lvl>=10)return {key:"home-royal",name:"Royal Kingdom Anthem (Lv "+lvl+")",tempo:410,wave:"triangle",bass:true,notes:[293.66,369.99,440,587.33,440,369.99,329.63,440]};
+  if(lvl>=5)return {key:"home-crystal",name:"Mystic Highlands (Lv "+lvl+")",tempo:430,wave:"triangle",bass:false,notes:[246.94,293.66,369.99,493.88,369.99,293.66,220,329.63]};
+  return {key:"home-meadow",name:"Twilight Forest (Lv "+lvl+")",tempo:450,wave:"triangle",bass:true,notes:[261.63,329.63,392,329.63,293.66,349.23,440,349.23]};
+}
+
+function updateMusicContext(){
+  if(!S.settings.music)return;
+  let prof=getMusicProfile();
+  if(prof.key!==activeMusicKey && audioCtx){
+    startMusic(true);
+  }
+}
+
+function startMusic(restart=false){
+  if(!S.settings.music)return;
+  if(musicTimer && !restart)return;
+  stopMusic();
+  let a=audio();if(!a)return;
+  let prof=getMusicProfile();
+  activeMusicKey=prof.key;
+  musicGain=a.createGain();
+  musicGain.gain.value=(S.settings.musicVolume/100)*.05;
+  musicGain.connect(a.destination);
+  let i=0;
+  const playBeat=()=>{
+    if(!S.settings.music){stopMusic();return}
+    if(a.state==="suspended")a.resume();
+    let note=prof.notes[i%prof.notes.length];
+    let o=a.createOscillator(),g=a.createGain();
+    o.type=prof.wave;
+    o.frequency.value=note;
+    g.gain.value=.36;
+    o.connect(g);g.connect(musicGain);
+    g.gain.setTargetAtTime(.001,a.currentTime+(prof.tempo/1000)*.7,.08);
+    o.start();
+    o.stop(a.currentTime+(prof.tempo/1000)*1.3);
+
+    if(prof.bass && i%4===0){
+      let b=a.createOscillator(),bg=a.createGain();
+      b.type="sine";
+      b.frequency.value=note/2;
+      bg.gain.value=.48;
+      b.connect(bg);bg.connect(musicGain);
+      bg.gain.setTargetAtTime(.001,a.currentTime+.25,.08);
+      b.start();
+      b.stop(a.currentTime+.4);
+    }
+    i++;
+  };
+  playBeat();
+  musicTimer=setInterval(playBeat,prof.tempo);
+}
+
+function stopMusic(){
+  if(musicTimer){clearInterval(musicTimer);musicTimer=null}
+  activeMusicKey="";
+  if(musicGain && audioCtx){
+    try{musicGain.gain.setTargetAtTime(.0001,audioCtx.currentTime,.05)}catch(e){}
+    musicGain=null;
+  }
+}
+
+function unlockAudio(){
+  if(S.settings.music && !musicTimer)startMusic(true);
+  else if(audioCtx && audioCtx.state==="suspended")audioCtx.resume();
+}
+document.addEventListener("pointerdown",unlockAudio);
+document.addEventListener("touchstart",unlockAudio,{passive:true});
+document.addEventListener("click",unlockAudio);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopMusic();else if(S.settings.music)startMusic(true)});
+
+function boot(){renderTop();renderHome();updateBadges()}
+boot();
+</script>
+</body>
+</html>
